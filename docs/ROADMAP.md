@@ -37,28 +37,33 @@ and items may move between milestones.
 
 ### v0.1 · Foundation
 
-Checked items below describe committed, verified foundations. API endpoint
-and UI integration remain open until their corresponding commits; feature
+Checked items below describe committed, verified backend foundations. UI
+integration, packaged deployment and release acceptance remain open; feature
 release statuses in FEATURES.md remain Planned.
 
 - [x] Project scaffold, dependency lockfile and contributor/security guidelines
 - [x] Local pre-commit secret scanner and hook installation
 
-- [ ] Household, admin/adult/child roles, invitations, child PIN profiles
-- [ ] Email/password and Google sign-in
-- [ ] Calendar, routines, chores, meals, lists, notes, rewards, vault modules
-- [ ] Automatic stars, adult-configured rewards, safe redemption
+- [x] Household/account APIs for admin/adult/child roles, invitations and child
+      PIN profiles
+- [x] Email/password and Google sign-in API flows (Google responses mocked)
+- [x] Household APIs for calendar, routines, chores, meals, lists, notes,
+      rewards and opaque encrypted-vault envelopes
+- [ ] Module UI, editors and client-side integration
+- [x] Server-side automatic stars, adult-configured rewards and locked
+      redemption transactions
 - [ ] Client-side encrypted vault with recovery key
-- [ ] Themes, widget layout and admin module controls
+- [x] Personal-preference and household-module configuration APIs
+- [ ] Theme styles, widget layout and module-control UI
 - [ ] PWA shell with opt-in offline storage for shared data
 - [x] PostgreSQL household schema and checksummed, versioned migrations
 - [ ] Docker Compose packaging and backup/restore scripts
 - [x] Server-issued setup-token generation, hashed storage, rotation and validation
 - [x] Separate server-side wall-display and PIN sessions, with persistent display
       login and fallback after PIN expiry
-- [ ] Setup endpoint integration, token consumption and account/invitation flows
+- [x] Setup endpoint integration, token consumption and account/invitation flows
 - [x] Server-side permission guards and password step-up for PIN sessions
-- [ ] Wire authentication, display sessions and sensitive-action guards into API
+- [x] Wire authentication, display sessions and sensitive-action guards into API
       endpoints
 - [x] Per-member PIN lockout stored in the database
 - [x] Backend routes to remove/restore member access and revoke sessions
@@ -69,10 +74,13 @@ release statuses in FEATURES.md remain Planned.
       against mocks for the iCloud/Yahoo adapter
 - [x] Consent-aware provider delivery, recorded write identifiers, sequential
       retry handling and cancellation tested with mocked providers
-- [ ] Wire calendar adapters, visibility filtering and refresh scheduling into
-      the application API and UI
-- [ ] Child completions limited to today/yesterday in the household time zone
+- [x] Calendar adapter API routes, visibility filtering and scheduled-refresh
+      startup in the HTTP server
+- [ ] Calendar connection and visibility-control UI
+- [x] Child completions limited to today/yesterday in the household time zone
 - [ ] Private notes, lists and vault never stored offline
+- [x] API regression coverage for permissions, conflicts, private exports,
+      routine progress, duplicate awards, redemption locking and HTTP guards
 
 ### v0.2 · Dependable home release
 

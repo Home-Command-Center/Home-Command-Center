@@ -15,7 +15,8 @@
     "check:secrets": "node scripts/check-secrets.mjs --all",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "test:auth": "node --test server/auth.test.mjs server/accounts.integration.test.mjs",
-    "test:calendars": "node --test server/calendars.test.mjs server/caldav.test.mjs server/calendar-adapters.integration.test.mjs"
+    "test:calendars": "node --test server/calendars.test.mjs server/caldav.test.mjs server/calendar-adapters.integration.test.mjs",
+    "test:api": "node --test server/api.test.mjs server/completion-policy.test.mjs server/integration.test.mjs server/hardening.integration.test.mjs server/calendar.integration.test.mjs server/http.integration.test.mjs server/modules.integration.test.mjs"
   },
   "dependencies": {
     "ical.js": "^2.2.1",
