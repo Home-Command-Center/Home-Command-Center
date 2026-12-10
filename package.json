@@ -1,0 +1,31 @@
+{
+  "name": "home-command-center",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "test": "node --test server/api.test.mjs server/calendars.test.mjs server/caldav.test.mjs server/vault.test.mjs server/offline.test.mjs server/completion-policy.test.mjs",
+    "test:integration": "INTEGRATION=1 node --test server/*integration.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:docker": "node scripts/docker-smoke.mjs"
+  },
+  "dependencies": {
+    "ical.js": "^2.2.1",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsdav": "^2.5.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

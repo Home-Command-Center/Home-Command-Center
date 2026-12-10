@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.log
+.pnpm-store/
+backups/
+
+# Local working notes (not published)
+docs/DECISIONS.md
+
+# Keep local workflows out of commits
+.github/workflows/
