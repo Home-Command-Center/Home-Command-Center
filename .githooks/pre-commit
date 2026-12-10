@@ -1,0 +1,12 @@
+#!/bin/sh
+# Blocks secrets and household data from being committed.
+# Installed by `pnpm install` (the "prepare" script sets core.hooksPath).
+if ! command -v node >/dev/null 2>&1; then
+  # GUI git clients often lack nvm on PATH.
+  [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "Secret check: Node.js not found; install Node 24 to commit." >&2
+  exit 1
+fi
+exec node scripts/check-secrets.mjs

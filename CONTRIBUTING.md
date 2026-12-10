@@ -33,6 +33,26 @@ Rules for sensitive areas:
 - **Data:** use isolated test schemas and synthetic data. Never use real
   household data in tests, issues or screenshots.
 
+## Secret check
+
+The pre-commit hook scans staged files for blocked filenames and common
+credential patterns. It is installed automatically by `pnpm install`
+(which sets `core.hooksPath` to `.githooks/`). CI and full-history scanning
+remain planned; this check does not guarantee that all secrets are detected.
+
+It blocks:
+
+- files: `.env` (but not `.env.example`), database dumps, `backups/`, private
+  keys, vault recovery keys, household exports, `secrets.json`
+- content: private keys, cloud and OAuth tokens (AWS, Google, GitHub, Slack,
+  Stripe and others), JWTs, database URLs with passwords, and real values for
+  `TOKEN_ENCRYPTION_KEY`, `*_CLIENT_SECRET` and `SETUP_TOKEN`
+
+Run it yourself with `pnpm check:secrets`. If it flags a false positive, add
+`secret-scan:allow` at the end of that line and explain why in the PR. If it
+caught a real secret, **rotate it**: removing it from a later commit doesn't
+remove it from history. Don't bypass the hook with `--no-verify`.
+
 ## Branches
 
 Work on a branch off `main`, named `<type>/<short-description>`:

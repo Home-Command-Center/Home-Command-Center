@@ -11,7 +11,9 @@
     "test:integration": "INTEGRATION=1 node --test server/*integration.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:docker": "node scripts/docker-smoke.mjs"
+    "test:docker": "node scripts/docker-smoke.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs --all",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "ical.js": "^2.2.1",
