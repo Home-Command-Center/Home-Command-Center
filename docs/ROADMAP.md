@@ -37,6 +37,13 @@ and items may move between milestones.
 
 ### v0.1 · Foundation
 
+Checked items below describe committed, verified foundations. API endpoint
+and UI integration remain open until their corresponding commits; feature
+release statuses in FEATURES.md remain Planned.
+
+- [x] Project scaffold, dependency lockfile and contributor/security guidelines
+- [x] Local pre-commit secret scanner and hook installation
+
 - [ ] Household, admin/adult/child roles, invitations, child PIN profiles
 - [ ] Email/password and Google sign-in
 - [ ] Calendar, routines, chores, meals, lists, notes, rewards, vault modules
@@ -44,14 +51,17 @@ and items may move between milestones.
 - [ ] Client-side encrypted vault with recovery key
 - [ ] Themes, widget layout and admin module controls
 - [ ] PWA shell with opt-in offline storage for shared data
-- [ ] Docker Compose + PostgreSQL, versioned migrations, backup/restore
-      scripts
-- [ ] One-time setup token; wall-display sessions that survive PIN unlock and
-      restarts
-- [ ] PIN sessions limited to everyday actions; password needed for admin
-      actions
-- [ ] Per-member PIN lockout stored in the database
-- [ ] Remove member access and revoke sessions
+- [x] PostgreSQL household schema and checksummed, versioned migrations
+- [ ] Docker Compose packaging and backup/restore scripts
+- [x] Server-issued setup-token generation, hashed storage, rotation and validation
+- [x] Separate server-side wall-display and PIN sessions, with persistent display
+      login and fallback after PIN expiry
+- [ ] Setup endpoint integration, token consumption and account/invitation flows
+- [x] Server-side permission guards and password step-up for PIN sessions
+- [ ] Wire authentication, display sessions and sensitive-action guards into API
+      endpoints
+- [x] Per-member PIN lockout stored in the database
+- [x] Backend routes to remove/restore member access and revoke sessions
 - [ ] Child completions limited to today/yesterday in the household time zone
 - [ ] Private notes, lists and vault never stored offline
 
