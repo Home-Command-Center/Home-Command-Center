@@ -1,0 +1,148 @@
+# Roadmap
+
+## Vision
+
+A calm, private command center for a family's home: one screen on the wall
+that tells everyone what's happening today, and the same information on every
+phone. Families run it on their own hardware, so their calendars, routines
+and private thoughts stay with them.
+
+## Principles
+
+1. **Self-hosted first.** It must run well on a NAS or home server with one
+   `docker compose up`. Hosted options come later and must not weaken this.
+2. **Privacy by default.** Private means private, including from admins.
+   Anything we can't protect, we say so plainly.
+3. **Built for the whole family.** It has to work for kids at a wall display
+   as well as for adults on phones: big touch targets, simple words, no
+   competition between siblings.
+4. **Reliable before broad.** A feature counts as done when it has
+   acceptance criteria and tests, not when it first appears in the UI.
+5. **Open and extensible.** Clear interfaces for databases, calendar
+   providers, backup targets and themes, so contributors can add their own.
+
+## Where we are
+
+**v0.1: early prototype.** All core modules exist and are covered by
+automated tests. It is not yet recommended for everyday family use. See
+[FEATURES.md](FEATURES.md) for what each module does today.
+
+---
+
+## Milestones
+
+Each milestone lists its acceptance criteria. Items are checked off when they
+are implemented **and** verified. The roadmap is reviewed at every release,
+and items may move between milestones.
+
+### v0.1 · Foundation
+
+- [ ] Household, admin/adult/child roles, invitations, child PIN profiles
+- [ ] Email/password and Google sign-in
+- [ ] Calendar, routines, chores, meals, lists, notes, rewards, vault modules
+- [ ] Automatic stars, adult-configured rewards, safe redemption
+- [ ] Client-side encrypted vault with recovery key
+- [ ] Themes, widget layout and admin module controls
+- [ ] PWA shell with opt-in offline storage for shared data
+- [ ] Docker Compose + PostgreSQL, versioned migrations, backup/restore
+      scripts
+- [ ] One-time setup token; wall-display sessions that survive PIN unlock and
+      restarts
+- [ ] PIN sessions limited to everyday actions; password needed for admin
+      actions
+- [ ] Per-member PIN lockout stored in the database
+- [ ] Remove member access and revoke sessions
+- [ ] Child completions limited to today/yesterday in the household time zone
+- [ ] Private notes, lists and vault never stored offline
+
+### v0.2 · Dependable home release
+
+Goal: safe for a real family to use every day on a home server.
+
+- [ ] Shared screens clear personal data on lock, timeout and profile switch,
+      including after the server has expired the session
+- [ ] Browser acceptance tests: adult/child PIN, password step-up, timeout,
+      revocation, list conflicts, offline replay, routine progress, backdate
+      rejection
+- [ ] PWA works offline after a fresh install (assets precached)
+- [ ] Tested over HTTPS from a real phone; HTTPS setup guide for Caddy,
+      Traefik and Tailscale
+- [ ] Wall-display check on real hardware: readable from across the room,
+      touch targets, inactivity relock
+- [ ] Previous-version rollback rehearsed (restore + prior image)
+- [ ] CI runs on GitHub: format, build, unit, PostgreSQL and Docker tests
+- [ ] Independent security review of authentication, PIN/display sessions,
+      the vault and calendar credential storage
+
+### v0.3 · Easy setup and backups
+
+Goal: anyone can install it without editing config files.
+
+- [ ] `docker compose up` works without a `.env`; secrets are generated on
+      first boot
+- [ ] Guided setup wizard (environment check, address/HTTPS, household,
+      admin, modules, people, calendars, wall display, backups) that can be
+      resumed part-way
+- [ ] Admin → Settings for everything the wizard configures
+- [ ] Scheduled local backups with retention, manifests and status in Admin
+- [ ] Clear guidance for keeping secrets apart from backups
+
+### v0.4 · Calendars you can rely on
+
+- [ ] Validated with real Google, Microsoft, iCloud and Yahoo accounts
+- [ ] Recurring events: display, and editing single instances or the whole
+      series
+- [ ] Two-way sync that handles remote edits and deletes
+- [ ] Pagination for large calendars; visible retry for failed writes
+- [ ] Invitations sent from CalDAV accounts (scheduling outbox)
+- [ ] Sign in with Apple
+
+### v0.5 · Wall display and notifications
+
+- [ ] Background push notifications for reminders (Web Push)
+- [ ] Night/sleep mode and screen-burn protection for always-on displays
+- [ ] Dedicated kid view: picture-first chores and routines
+- [ ] Richer routine schedules (weekdays only, specific days, times)
+- [ ] Sharing a note or list with specific members, not only all or nobody
+- [ ] Accessibility pass with screen readers and keyboard-only use
+
+### v1.0 · Stable
+
+- [ ] All v0.2–v0.5 criteria met
+- [ ] Upgrade path from every 0.x release tested
+- [ ] Vault format v2 reviewed (bound to owner and version), with a
+      child-friendly recovery flow
+- [ ] Documentation complete for installing, operating and contributing
+
+---
+
+## Later
+
+Ideas we intend to support, roughly in priority order. Not scheduled yet.
+
+- **Remote backup targets**, encrypted before upload: S3-compatible, WebDAV,
+  SFTP, Dropbox, Google Drive, OneDrive
+- **More databases:** SQLite (single container) and Supabase
+- **Hosted deployment:** Vercel / Cloudflare with Supabase
+- **Custom themes:** admin CSS upload and installable theme packages
+- **Multiple languages**
+- **Vault on trusted devices while offline**
+- **Email (SMTP)** for invitations and notifications
+- **Import** from other family organizer apps
+
+## Not planned
+
+- Multiple households in one installation
+- Ads, tracking or any telemetry by default
+- Competitive leaderboards between children
+
+---
+
+## Shaping the roadmap
+
+- **Suggest a feature:** open an issue with the _Feature request_ template.
+  Describe the household problem first, then the idea.
+- **Pick something up:** comment on an issue or open a draft PR. Unchecked
+  items above are open for contributors.
+- **Changes to this file** go through a pull request like any other change.
+  Moving an item between milestones should give a reason.

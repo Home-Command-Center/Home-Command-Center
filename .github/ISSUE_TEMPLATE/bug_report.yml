@@ -1,0 +1,53 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security problem?** Don't file it here: see SECURITY.md and use private reporting.
+        Please remove names, emails, calendar entries and other household data from logs and screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the wall display
+        2. Unlock with a child PIN
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where did it happen?
+      multiple: true
+      options:
+        - Wall display / shared screen
+        - Phone (browser)
+        - Phone (installed app)
+        - Computer
+  - type: textarea
+    id: environment
+    attributes:
+      label: Deployment
+      description: Host (NAS model, OS), Docker version, reverse proxy, HTTPS or plain HTTP, browser.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant output from `docker compose logs app` (redacted).
+      render: text
