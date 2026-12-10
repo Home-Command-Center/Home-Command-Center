@@ -14,7 +14,8 @@
     "test:docker": "node scripts/docker-smoke.mjs",
     "check:secrets": "node scripts/check-secrets.mjs --all",
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
-    "test:auth": "node --test server/auth.test.mjs server/accounts.integration.test.mjs"
+    "test:auth": "node --test server/auth.test.mjs server/accounts.integration.test.mjs",
+    "test:calendars": "node --test server/calendars.test.mjs server/caldav.test.mjs server/calendar-adapters.integration.test.mjs"
   },
   "dependencies": {
     "ical.js": "^2.2.1",

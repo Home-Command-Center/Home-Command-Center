@@ -62,6 +62,15 @@ release statuses in FEATURES.md remain Planned.
       endpoints
 - [x] Per-member PIN lockout stored in the database
 - [x] Backend routes to remove/restore member access and revoke sessions
+- [x] Google/Microsoft OAuth adapter code with state/PKCE and display-session
+      binding tested against mocked providers
+- [x] Calendar credential encryption using a separate server key
+- [x] CalDAV transport, discovery and permission-aware reads/writes tested
+      against mocks for the iCloud/Yahoo adapter
+- [x] Consent-aware provider delivery, recorded write identifiers, sequential
+      retry handling and cancellation tested with mocked providers
+- [ ] Wire calendar adapters, visibility filtering and refresh scheduling into
+      the application API and UI
 - [ ] Child completions limited to today/yesterday in the household time zone
 - [ ] Private notes, lists and vault never stored offline
 
@@ -99,6 +108,8 @@ Goal: anyone can install it without editing config files.
 
 ### v0.4 · Calendars you can rely on
 
+- [x] Focused adapter unit and PostgreSQL tests with synthetic accounts and
+      mocked provider responses; these do not establish live compatibility
 - [ ] Validated with real Google, Microsoft, iCloud and Yahoo accounts
 - [ ] Recurring events: display, and editing single instances or the whole
       series
