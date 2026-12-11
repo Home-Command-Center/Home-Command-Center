@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "start": "node server/index.mjs",
-    "test": "node --test server/auth.test.mjs server/api.test.mjs server/calendars.test.mjs server/caldav.test.mjs server/vault.test.mjs server/offline.test.mjs server/completion-policy.test.mjs",
+    "test": "node --test server/auth.test.mjs server/api.test.mjs server/calendars.test.mjs server/caldav.test.mjs server/vault.test.mjs server/offline.test.mjs server/client.test.mjs server/completion-policy.test.mjs",
     "test:integration": "INTEGRATION=1 node --test server/*integration.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -16,7 +16,8 @@
     "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "test:auth": "node --test server/auth.test.mjs server/accounts.integration.test.mjs",
     "test:calendars": "node --test server/calendars.test.mjs server/caldav.test.mjs server/calendar-adapters.integration.test.mjs",
-    "test:api": "node --test server/api.test.mjs server/completion-policy.test.mjs server/integration.test.mjs server/hardening.integration.test.mjs server/calendar.integration.test.mjs server/http.integration.test.mjs server/modules.integration.test.mjs"
+    "test:api": "node --test server/api.test.mjs server/completion-policy.test.mjs server/integration.test.mjs server/hardening.integration.test.mjs server/calendar.integration.test.mjs server/http.integration.test.mjs server/modules.integration.test.mjs",
+    "test:client": "node --test server/offline.test.mjs server/client.test.mjs"
   },
   "dependencies": {
     "ical.js": "^2.2.1",

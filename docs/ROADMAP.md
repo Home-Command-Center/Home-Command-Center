@@ -37,9 +37,9 @@ and items may move between milestones.
 
 ### v0.1 · Foundation
 
-Checked items below describe committed, verified backend foundations. UI
-integration, packaged deployment and release acceptance remain open; feature
-release statuses in FEATURES.md remain Planned.
+Checked items below describe committed, verified backend and client data-layer
+foundations. UI integration, packaged deployment and release acceptance remain
+open; feature release statuses in FEATURES.md remain Planned.
 
 - [x] Project scaffold, dependency lockfile and contributor/security guidelines
 - [x] Local pre-commit secret scanner and hook installation
@@ -78,7 +78,18 @@ release statuses in FEATURES.md remain Planned.
       startup in the HTTP server
 - [ ] Calendar connection and visibility-control UI
 - [x] Child completions limited to today/yesterday in the household time zone
-- [ ] Private notes, lists and vault never stored offline
+- [x] Typed request client with same-origin JSON requests, structured errors
+      and a single shared password-confirmation flow with bounded retry
+- [x] Opt-in client cache and queues limited to household-shared data on
+      personal sessions; private note/list content excluded
+- [x] PIN/display sessions cannot enable persistent offline storage; account
+      switches and sign-out clear cached data and owner-scoped queues
+- [x] Remove legacy plaintext offline storage; keep recoverable drafts in
+      memory and expose them only to their authenticated owner
+- [x] Serialize shared offline replay, remove acknowledged drafts and retain
+      conflicting drafts with errors for review/export
+- [ ] Wire offline controls, conflict handling and draft export into the UI;
+      complete vault-cache exclusion and offline browser acceptance checks
 - [x] API regression coverage for permissions, conflicts, private exports,
       routine progress, duplicate awards, redemption locking and HTTP guards
 
