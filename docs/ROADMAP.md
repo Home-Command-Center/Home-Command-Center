@@ -37,9 +37,9 @@ and items may move between milestones.
 
 ### v0.1 · Foundation
 
-Checked items below describe committed, verified backend and client data-layer
-foundations. UI integration, packaged deployment and release acceptance remain
-open; feature release statuses in FEATURES.md remain Planned.
+Checked items below describe committed, verified backend, client, UI and Docker
+foundations. Full release acceptance remains open; feature release statuses in
+FEATURES.md remain Planned.
 
 - [x] Project scaffold, dependency lockfile and contributor/security guidelines
 - [x] Local pre-commit secret scanner and hook installation
@@ -68,7 +68,8 @@ open; feature release statuses in FEATURES.md remain Planned.
 - [x] Theme styles, widget layout and module-control UI
 - [x] PWA manifest and shell, integrated with opt-in shared-data storage
 - [x] PostgreSQL household schema and checksummed, versioned migrations
-- [ ] Docker Compose packaging and backup/restore scripts
+- [x] Docker Compose packaging and backup/restore scripts; isolated smoke
+      verifies fresh setup, restart persistence and dump/restore auth invalidation
 - [x] Server-issued setup-token generation, hashed storage, rotation and validation
 - [x] Separate server-side wall-display and PIN sessions, with persistent display
       login and fallback after PIN expiry
@@ -136,7 +137,8 @@ Goal: anyone can install it without editing config files.
       resumed part-way
 - [ ] Admin → Settings for everything the wizard configures
 - [ ] Scheduled local backups with retention, manifests and status in Admin
-- [ ] Clear guidance for keeping secrets apart from backups
+- [x] Clear guidance for keeping secrets apart from backups, including
+      provider-key escrow, lost-key behavior and owner-held vault recovery
 
 ### v0.4 · Calendars you can rely on
 
