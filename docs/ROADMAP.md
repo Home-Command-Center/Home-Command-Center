@@ -66,7 +66,7 @@ open; feature release statuses in FEATURES.md remain Planned.
       acceptance
 - [x] Personal-preference and household-module configuration APIs
 - [x] Theme styles, widget layout and module-control UI
-- [ ] PWA shell with opt-in offline storage for shared data
+- [x] PWA manifest and shell, integrated with opt-in shared-data storage
 - [x] PostgreSQL household schema and checksummed, versioned migrations
 - [ ] Docker Compose packaging and backup/restore scripts
 - [x] Server-issued setup-token generation, hashed storage, rotation and validation
@@ -114,7 +114,8 @@ Goal: safe for a real family to use every day on a home server.
 - [ ] Browser acceptance tests: adult/child PIN, password step-up, timeout,
       revocation, list conflicts, offline replay, routine progress, backdate
       rejection
-- [ ] PWA works offline after a fresh install (assets precached)
+- [x] PWA shell renders after a fresh install and offline reload in a
+      desktop browser; initial JavaScript and CSS assets are precached
 - [ ] Tested over HTTPS from a real phone; HTTPS setup guide for Caddy,
       Traefik and Tailscale
 - [ ] Wall-display check on real hardware: readable from across the room,
