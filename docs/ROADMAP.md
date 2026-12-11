@@ -52,7 +52,16 @@ open; feature release statuses in FEATURES.md remain Planned.
 - [ ] Module UI, editors and client-side integration
 - [x] Server-side automatic stars, adult-configured rewards and locked
       redemption transactions
-- [ ] Client-side encrypted vault with recovery key
+- [x] Browser-side vault encryption and user-held recovery key (format 1),
+      with wrong-key, tamper, recovery and large-content regression tests
+- [x] Vault create/unlock/save/recovery component with manual locking,
+      cancellation of stale async results and simulated tab-hide checks
+- [x] Verify vault plaintext and recovery keys stay out of trusted shared-data
+      caching with a disposable browser household
+- [x] Document vault recovery, storage format and protection limits in
+      [VAULT.md](VAULT.md)
+- [ ] Finish vault navigation integration, real idle/mobile checks and
+      multi-device conflict/recovery UX acceptance
 - [x] Personal-preference and household-module configuration APIs
 - [ ] Theme styles, widget layout and module-control UI
 - [ ] PWA shell with opt-in offline storage for shared data

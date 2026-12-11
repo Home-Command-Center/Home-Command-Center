@@ -17,7 +17,8 @@
     "test:auth": "node --test server/auth.test.mjs server/accounts.integration.test.mjs",
     "test:calendars": "node --test server/calendars.test.mjs server/caldav.test.mjs server/calendar-adapters.integration.test.mjs",
     "test:api": "node --test server/api.test.mjs server/completion-policy.test.mjs server/integration.test.mjs server/hardening.integration.test.mjs server/calendar.integration.test.mjs server/http.integration.test.mjs server/modules.integration.test.mjs",
-    "test:client": "node --test server/offline.test.mjs server/client.test.mjs"
+    "test:client": "node --test server/offline.test.mjs server/client.test.mjs",
+    "test:vault": "node --test server/vault.test.mjs"
   },
   "dependencies": {
     "ical.js": "^2.2.1",
