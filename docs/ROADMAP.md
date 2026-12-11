@@ -49,7 +49,8 @@ open; feature release statuses in FEATURES.md remain Planned.
 - [x] Email/password and Google sign-in API flows (Google responses mocked)
 - [x] Household APIs for calendar, routines, chores, meals, lists, notes,
       rewards and opaque encrypted-vault envelopes
-- [ ] Module UI, editors and client-side integration
+- [x] Module UI, editors and client-side integration; browser checks for
+      routine persistence, stale-list drafts and responsive phone layout
 - [x] Server-side automatic stars, adult-configured rewards and locked
       redemption transactions
 - [x] Browser-side vault encryption and user-held recovery key (format 1),
@@ -60,10 +61,11 @@ open; feature release statuses in FEATURES.md remain Planned.
       caching with a disposable browser household
 - [x] Document vault recovery, storage format and protection limits in
       [VAULT.md](VAULT.md)
-- [ ] Finish vault navigation integration, real idle/mobile checks and
-      multi-device conflict/recovery UX acceptance
+- [x] Vault navigation integration
+- [ ] Real idle/mobile checks and multi-device vault conflict/recovery UX
+      acceptance
 - [x] Personal-preference and household-module configuration APIs
-- [ ] Theme styles, widget layout and module-control UI
+- [x] Theme styles, widget layout and module-control UI
 - [ ] PWA shell with opt-in offline storage for shared data
 - [x] PostgreSQL household schema and checksummed, versioned migrations
 - [ ] Docker Compose packaging and backup/restore scripts
@@ -85,7 +87,7 @@ open; feature release statuses in FEATURES.md remain Planned.
       retry handling and cancellation tested with mocked providers
 - [x] Calendar adapter API routes, visibility filtering and scheduled-refresh
       startup in the HTTP server
-- [ ] Calendar connection and visibility-control UI
+- [x] Calendar connection and visibility-control UI (live providers unverified)
 - [x] Child completions limited to today/yesterday in the household time zone
 - [x] Typed request client with same-origin JSON requests, structured errors
       and a single shared password-confirmation flow with bounded retry
@@ -97,8 +99,9 @@ open; feature release statuses in FEATURES.md remain Planned.
       memory and expose them only to their authenticated owner
 - [x] Serialize shared offline replay, remove acknowledged drafts and retain
       conflicting drafts with errors for review/export
-- [ ] Wire offline controls, conflict handling and draft export into the UI;
-      complete vault-cache exclusion and offline browser acceptance checks
+- [x] Wire offline controls, conflict handling and draft export into the UI
+- [ ] Complete offline browser acceptance checks (vault-cache exclusion
+      verified separately above)
 - [x] API regression coverage for permissions, conflicts, private exports,
       routine progress, duplicate awards, redemption locking and HTTP guards
 
