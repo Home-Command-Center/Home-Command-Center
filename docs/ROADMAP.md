@@ -101,10 +101,15 @@ FEATURES.md remain Planned.
 - [x] Serialize shared offline replay, remove acknowledged drafts and retain
       conflicting drafts with errors for review/export
 - [x] Wire offline controls, conflict handling and draft export into the UI
-- [ ] Complete offline browser acceptance checks (vault-cache exclusion
-      verified separately above)
+- [x] Desktop browser acceptance for trusted shared-data offline reload and
+      list replay after reconnect; private note fixture absent from storage
+- [ ] Complete multi-device offline conflict/export acceptance
 - [x] API regression coverage for permissions, conflicts, private exports,
       routine progress, duplicate awards, redemption locking and HTTP guards
+- [x] Reproducible local verification: 34 unit tests, 18 isolated PostgreSQL
+      integration tests, TypeScript/build, secret scan and Docker smoke
+- [x] Service-worker regression checks for complete initial asset caching,
+      failed-install rollback, cache ownership and API exclusion
 
 ### v0.2 · Dependable home release
 
@@ -112,9 +117,10 @@ Goal: safe for a real family to use every day on a home server.
 
 - [ ] Shared screens clear personal data on lock, timeout and profile switch,
       including after the server has expired the session
-- [ ] Browser acceptance tests: adult/child PIN, password step-up, timeout,
-      revocation, list conflicts, offline replay, routine progress, backdate
-      rejection
+- [x] Desktop browser checks for adult PIN/password step-up, stale-list
+      conflict handling, shared offline replay and routine progress
+- [ ] Remaining browser acceptance: child PIN privacy, actual idle timeout,
+      revocation, offline conflict export and backdate rejection
 - [x] PWA shell renders after a fresh install and offline reload in a
       desktop browser; initial JavaScript and CSS assets are precached
 - [ ] Tested over HTTPS from a real phone; HTTPS setup guide for Caddy,
