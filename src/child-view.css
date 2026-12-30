@@ -1,0 +1,200 @@
+/* A child's own jobs: big pictures and targets, nothing else. */
+.app.child-app {
+  display: block;
+}
+.child-view {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+.child-view > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+}
+.child-view > header .avatar {
+  width: 64px;
+  height: 64px;
+}
+.app .child-view h1 {
+  margin: 0;
+  font-size: 34px;
+}
+.child-stars {
+  font-size: 28px;
+  white-space: nowrap;
+}
+.child-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.app .child-actions button {
+  min-height: 48px;
+}
+.app .child-view .panel {
+  margin: 0 0 16px;
+  padding: 18px;
+}
+.app .child-view h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+.child-steps,
+.child-chores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+.child-chores {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 340px));
+  justify-content: center;
+}
+.app .child-steps button,
+.app .child-view .child-chore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 150px;
+  margin: 0;
+  padding: 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.app .child-view .child-chore {
+  min-height: 210px;
+  font-size: 20px;
+}
+.app .child-steps button[aria-pressed="true"],
+.app .child-view .child-chore.is-done {
+  border-color: var(--ok-text);
+  background: var(--soft);
+}
+.app .child-view button:disabled {
+  opacity: 1;
+}
+.child-picture {
+  font-size: 64px;
+  line-height: 1.1;
+}
+.child-chore p {
+  margin: 0;
+}
+.child-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+.app .child-answers button {
+  min-height: 64px;
+  padding: 8px;
+  font-size: 18px;
+}
+.child-finished {
+  text-align: center;
+}
+.child-finished > span {
+  font-size: 64px;
+}
+.app .child-finished h2 {
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  .child-steps,
+  .child-chores {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .child-chores > section {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Faces on the sign-in page. */
+.child-faces {
+  margin-bottom: 18px;
+}
+.child-faces h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.child-faces > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.child-faces button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 104px;
+  min-width: 0;
+  padding: 12px 6px;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.child-faces .avatar,
+.child-chosen .avatar {
+  width: 60px;
+  height: 60px;
+}
+.child-chosen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.auth-card input.child-pin {
+  font-size: 26px;
+  letter-spacing: 0.3em;
+}
+
+/* Wall screens at night, and the small moves that protect a screen. */
+.night-screen {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  cursor: none;
+}
+/* Beats the round buttons of every theme, or the corners stay bright. */
+.app.wall-display button.night-screen,
+.app.wall-display button.night-screen:hover {
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  color: #6b6b6b;
+}
+.night-screen time {
+  position: absolute;
+  font-size: 44px;
+  white-space: nowrap;
+}
+.wall-display > main,
+.wall-strip :is(h1, .wall-members, .wall-clock, .status-pill) {
+  translate: var(--drift-x, 0) var(--drift-y, 0);
+}
+.night-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

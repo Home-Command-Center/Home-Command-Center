@@ -1,0 +1,207 @@
+/* First-run setup: the steps on the left, one step at a time beside them. */
+.app.setup-app[data-mode="hub"] {
+  align-items: flex-start;
+  gap: 28px;
+  padding: 24px;
+  color: var(--ink);
+}
+.setup-rail {
+  position: sticky;
+  top: 16px;
+  flex: 0 0 230px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+.setup-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.setup-brand svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.setup-rail ol {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.setup-rail li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.setup-rail li:not(.is-now) {
+  color: var(--muted);
+}
+.setup-rail .is-now {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.setup-rail li small {
+  margin-left: auto;
+}
+.setup-main {
+  flex: 1;
+  min-width: 0;
+  max-width: 860px;
+  display: grid;
+  gap: 16px;
+}
+.setup-main h1 {
+  margin: 0;
+  font-size: 28px;
+  outline: none;
+}
+.setup-main .setup-intro {
+  margin: -8px 0 0;
+  color: var(--muted);
+}
+.setup-main > .setup-count,
+.setup-main > progress {
+  display: none;
+}
+.setup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.setup-actions button {
+  min-height: 44px;
+}
+.setup-app code,
+.setup-checks code {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.setup-module + .setup-module {
+  border-top: 1px solid var(--line);
+}
+.setup-module {
+  padding: 8px 0;
+}
+.app .setup-module .overview-row {
+  border: 0;
+  padding: 0;
+}
+.setup-module small {
+  color: var(--muted);
+}
+.setup-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.setup-people > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.setup-checks {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.setup-check {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+.setup-check p {
+  margin: 4px 0 8px;
+  font-size: 14px;
+}
+.check-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-weight: 800;
+}
+.setup-checks details,
+.backups-card details {
+  font-size: 14px;
+}
+.setup-checks summary,
+.backups-card summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+.setup-checks ul,
+.backup-files {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.setup-checks li small,
+.backup-files small {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.backups-card form {
+  margin: 14px 0;
+}
+.backup-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  .app.setup-app[data-mode="hub"] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 16px;
+  }
+  .setup-rail {
+    position: static;
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .setup-rail ol {
+    display: none;
+  }
+  .setup-main > .setup-count {
+    display: block;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .setup-main > progress {
+    display: block;
+    width: 100%;
+    margin-top: -8px;
+    accent-color: var(--accent);
+  }
+  .setup-actions {
+    flex-wrap: wrap;
+  }
+  .setup-actions button {
+    flex: 1 1 auto;
+  }
+  .setup-checks summary,
+  .backups-card summary {
+    min-height: 44px;
+    align-content: center;
+  }
+}

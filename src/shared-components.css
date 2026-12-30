@@ -1,0 +1,245 @@
+/* Shared pieces used by Hub pages and both wall modes. */
+.app .panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.app dialog,
+.app .preview-bar {
+  box-shadow: none;
+}
+
+.app .card-head h2,
+.app .panel > h2,
+.app .panel > h3 {
+  font-family: var(--font-display);
+}
+
+.emoji-tile {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: color-mix(
+    in srgb,
+    var(--tile-colour, var(--module-color, var(--accent))) 18%,
+    var(--surface)
+  );
+  font-size: 22px;
+  line-height: 1;
+}
+
+.app .sidebar .nav-icon,
+.app .phone-dock .nav-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border-radius: calc(var(--radius) * 0.7);
+}
+
+.participant-faces {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.participant-faces .avatar {
+  width: 30px;
+  height: 30px;
+  margin-left: -8px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+}
+.participant-faces .avatar:first-child {
+  margin-left: 0;
+}
+.faces-small .avatar {
+  width: 24px;
+  height: 24px;
+}
+.faces-large .avatar {
+  width: 56px;
+  height: 56px;
+}
+
+.app .today-entry {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+.app .today-entry.live {
+  border: 2px solid var(--accent-text);
+}
+.app .today-entry .emoji-tile {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+
+.app .check-row {
+  min-height: 44px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.app .check-row:last-child {
+  border-bottom: 0;
+}
+.app .check-row input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  padding: 0;
+  flex: 0 0 22px;
+  border: 2px solid var(--module-color, var(--accent-text));
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.app .check-row input[type="checkbox"]:checked {
+  background: var(--module-color, var(--accent));
+}
+/* Dark or light, whichever reads better on the box (inkOn in themes.ts). */
+.app .check-row input[type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 11px;
+  margin: 1px 0 0 6px;
+  border: solid var(--on-module-color, var(--accent-ink));
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.app .check-row:has(input:checked) > span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.app .badge,
+.app .status-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.app .status-pill {
+  text-transform: none;
+}
+
+.progress-track {
+  height: 8px;
+  min-width: 70px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--soft);
+}
+.progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--module-color, var(--accent));
+}
+
+.app .toggle input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  min-width: 38px;
+  padding: 0;
+  flex: 0 0 38px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.app .toggle input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 160ms ease;
+}
+.app .toggle input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.app .toggle input[type="checkbox"]:checked::after {
+  background: var(--accent-ink);
+  transform: translateX(16px);
+}
+.app .toggle input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .app .today-entry {
+    grid-template-columns: 58px 40px minmax(0, 1fr);
+  }
+  .app .today-entry .participant-faces {
+    grid-column: 3;
+  }
+}
+
+/* A thin light edge keeps dark emoji (a broom, a stethoscope) visible on dark
+   templates; it is transparent on light ones. */
+.emoji,
+.emoji-tile,
+.emoji-picker button,
+.avatar-emoji button,
+.app .nav-icon {
+  text-shadow:
+    0 0 1px var(--emoji-edge, transparent),
+    0 0 2px var(--emoji-edge, transparent);
+}
+
+/* On the Overview the whole Today row opens the page its item belongs to. */
+.app .today-entry:has(.entry-open) {
+  position: relative;
+}
+.app .today-entry .entry-open {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+}
+.app .entry-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.app .entry-open:focus-visible {
+  outline: none;
+}
+.app .entry-open:focus-visible::after {
+  outline: 2px solid var(--accent-text);
+}
+.app .today-entry:has(.entry-open):hover {
+  background: color-mix(in srgb, var(--soft) 45%, var(--surface));
+}

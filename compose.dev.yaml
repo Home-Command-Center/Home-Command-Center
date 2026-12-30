@@ -1,0 +1,6 @@
+# Optional development override for Docker environments without host-to-container IP access.
+# docker compose -f compose.yaml -f compose.dev.yaml up db -d
+services:
+  db:
+    ports:
+      - "127.0.0.1:55432:5432"

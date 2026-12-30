@@ -1,0 +1,191 @@
+/* Habits. Colours, fonts and radius come from the template tokens. */
+.habit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app .habit-actions button {
+  min-height: 44px;
+}
+.app .habit-section {
+  margin: 0 0 16px;
+}
+.habits > .page-columns + .habit-section,
+.habits > .empty + .habit-section,
+.habit-legend + .habit-section {
+  margin-top: 16px;
+}
+.habit-section > h2 {
+  font-size: 18px;
+  margin: 20px 0 10px;
+}
+.app .habit-card .item-menu {
+  min-width: 44px;
+  min-height: 44px;
+}
+.app .habit-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Today and yesterday: a name and two choices that press in and out. */
+.habit-check {
+  display: grid;
+  grid-template-columns: minmax(66px, auto) 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.app .habit-check button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+.app .habit-check button[aria-pressed="true"],
+.app .habit-weekdays button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* The board: a sign in every tile says what happened; colour only helps. */
+.habit-days {
+  width: 100%;
+  margin-top: 12px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+.habit-days th {
+  padding: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.habit-days td {
+  position: relative;
+  padding: 0;
+  text-align: center;
+}
+.habit-day {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.6);
+  color: var(--muted);
+}
+.is-month .habit-day {
+  min-height: 40px;
+}
+.habit-day small {
+  font-size: 12px;
+  line-height: 1.2;
+}
+.habit-day b {
+  min-height: 18px;
+  font-size: 15px;
+  line-height: 18px;
+}
+.habit-day[data-state="done"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.habit-day[data-state="skipped"],
+.habit-day[data-state="paused"] {
+  background: var(--soft);
+  color: var(--ink);
+}
+.habit-day[data-state="missed"] {
+  border-style: dashed;
+  border-color: var(--danger-text);
+  color: var(--danger-text);
+}
+/* Only days that ask for something get a box. */
+.habit-day:is([data-state="rest"], [data-state="free"], [data-state="before"]) {
+  border-color: transparent;
+}
+.habit-days .is-today .habit-day {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}
+/* Another month's days: smaller, so they still read in every theme. */
+.habit-days .is-outside .habit-day {
+  margin: 0 12%;
+  min-height: 32px;
+}
+.habit-week {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.habit-week b {
+  display: block;
+  min-height: 16px;
+  line-height: 16px;
+}
+.habit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.habit-legend b {
+  color: var(--ink);
+}
+.habit-archive {
+  margin-top: 16px;
+}
+.habit-archive summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+.app .habit-archive button {
+  min-height: 44px;
+}
+
+/* The form. */
+.habit-name {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 12px;
+}
+.habit-weekdays {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 6px;
+}
+.app .habit-weekdays button {
+  min-height: 44px;
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .app .habit-actions {
+    width: 100%;
+  }
+  .habit-actions button {
+    flex: 1;
+  }
+  .habit-row {
+    flex-wrap: wrap;
+  }
+  .habit-row .row-end {
+    margin-left: auto;
+  }
+  .habit-name input {
+    font-size: 16px; /* smaller text makes iOS zoom in */
+  }
+  .habit-days {
+    border-spacing: 3px;
+  }
+}

@@ -1,0 +1,32 @@
+.demo-banner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface, #fff);
+  color: var(--ink, #25312d);
+  border-bottom: 1px solid var(--line, #aab4ad);
+  font:
+    500 0.9rem Figtree,
+    sans-serif;
+}
+.demo-banner button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+.demo-banner button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.demo-avatar {
+  font-size: 1.45em;
+  line-height: 1;
+}

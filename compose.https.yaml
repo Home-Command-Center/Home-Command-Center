@@ -1,0 +1,26 @@
+# docker compose -f compose.yaml -f compose.https.yaml up --build -d
+services:
+  app:
+    ports: !reset []
+    environment:
+      COOKIE_SECURE: "true"
+      APP_ORIGIN: https://${APP_DOMAIN:?Set APP_DOMAIN to your HTTPS hostname}
+      PUBLIC_URL: https://${APP_DOMAIN:?Set APP_DOMAIN to your HTTPS hostname}
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN to your HTTPS hostname}
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  caddy-data:
+  caddy-config:

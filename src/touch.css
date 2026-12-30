@@ -1,0 +1,61 @@
+/* Fingers need bigger targets than a mouse: at least 44 px (docs/DESIGN.md).
+   Loaded last. The minimum is !important so that a compact size set for
+   computers, here or in a later page, never wins on a touch screen. */
+@media (pointer: coarse), (max-width: 760px) {
+  /* Left out: events placed by time or stacked in a small month cell, and the
+     link that already covers its whole Overview row. */
+  button:not(.entry-open, .day-block, .month .calendar-event, .sidebar-toggle),
+  select,
+  summary,
+  input:not([type="checkbox"], [type="radio"], [type="range"]) {
+    min-height: 44px !important;
+  }
+  .app :is(.round-button, .item-menu, .chip-add, .sign-out),
+  .app :is(.period-nav .quiet, .order-buttons button, .section-heading button) {
+    flex-shrink: 0;
+    min-width: 44px;
+  }
+  .app .check-row,
+  .app label.toggle,
+  .app .all-day > button.day-block {
+    min-height: 44px;
+  }
+
+  /* These keep their look; only the area that reacts grows. */
+  .app .toggle input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+  }
+  .app .sidebar-toggle::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+
+  /* The day number sits at the top of its cell, so the cell stays small. */
+  .month .calendar-day {
+    padding-top: 0;
+  }
+  .app .month .day-number {
+    min-width: 44px;
+  }
+}
+
+/* The taller menu still fits a tablet; on a very short screen it scrolls. */
+@media (pointer: coarse) and (min-width: 761px) and (max-height: 900px) {
+  .app[data-mode="hub"] .sidebar nav {
+    gap: 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .app[data-mode="hub"] .sidebar-bottom {
+    flex-shrink: 0;
+    padding-top: 8px;
+  }
+  .app[data-mode="hub"] .sidebar .profile {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+}

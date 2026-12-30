@@ -1,0 +1,245 @@
+/* Web shell follows the compact Family Hub layout in the design mockup. */
+@media (min-width: 761px) {
+  .app[data-mode="hub"] {
+    gap: 0;
+    padding: 0;
+  }
+
+  .app[data-mode="hub"] .sidebar {
+    top: 0;
+    width: 230px;
+    height: 100vh;
+    padding: 18px 12px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app[data-mode="hub"] .wordmark {
+    padding: 4px 10px 10px;
+  }
+
+  .app[data-mode="hub"] .household-label {
+    margin: 0 10px 18px;
+  }
+
+  .app[data-mode="hub"] .sidebar nav {
+    gap: 2px;
+  }
+
+  .app[data-mode="hub"] .sidebar nav button,
+  .app[data-mode="hub"] .sidebar-bottom > button {
+    min-height: 44px;
+    padding: 9px 10px;
+    gap: 10px;
+    border-radius: var(--radius);
+    font-size: 14px;
+  }
+
+  .app[data-mode="hub"] .sidebar .nav-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    border-radius: 9px;
+  }
+
+  .app[data-mode="hub"] .sidebar .nav-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .app[data-mode="hub"] .sidebar .nav-active,
+  .app[data-mode="hub"] .sidebar button:hover:not(:disabled) {
+    background: var(--soft);
+    color: var(--ink);
+    box-shadow: none;
+  }
+
+  .app[data-mode="hub"] .sidebar-bottom {
+    border-top: 1px solid var(--line);
+  }
+
+  .app[data-mode="hub"] .workspace {
+    min-width: 0;
+    padding: 22px 28px;
+  }
+}
+
+/* D4: the open module's tile is a little stronger. Module colours come from
+   the template (D2, src/theme-tokens.css). */
+.app .sidebar nav button.nav-active .nav-icon {
+  background: color-mix(
+    in srgb,
+    var(--module-color, var(--accent)) 32%,
+    var(--surface)
+  );
+}
+.household-label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 700;
+}
+.household-label small {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.app .profile .profile-link {
+  flex: 1;
+  min-width: 0;
+}
+.profile-name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.app .profile .sign-out,
+.app .sidebar .sidebar-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+}
+.app .profile .sign-out {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin-left: 0;
+}
+.sign-out svg,
+.sidebar-toggle svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar-toggle svg {
+  width: 13px;
+}
+.app .sidebar .sidebar-toggle {
+  position: absolute;
+  z-index: 5;
+  top: 72px;
+  right: -14px;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+}
+
+/* Collapsed menu: emoji only, with names as tooltips. */
+@media (max-width: 760px) {
+  .app .sidebar .sidebar-toggle {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  .app[data-mode="hub"] .sidebar.is-compact {
+    width: 68px;
+    padding-inline: 10px;
+  }
+  .is-compact :is(.nav-label, .household-label, .wordmark > span),
+  .is-compact .profile-link > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .app[data-mode="hub"] .sidebar.is-compact .wordmark {
+    justify-content: center;
+    padding: 4px 0 26px;
+  }
+  .app[data-mode="hub"] .is-compact nav button,
+  .app[data-mode="hub"] .is-compact .sidebar-bottom > button {
+    position: relative;
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .is-compact .nav-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .is-compact .profile {
+    flex-direction: column;
+    padding-inline: 0;
+  }
+  .app .is-compact .profile .profile-link {
+    flex: none;
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .app .is-compact .profile {
+    gap: 4px;
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .app[data-mode="hub"] .sidebar.is-compact .wordmark {
+    padding-bottom: 22px;
+  }
+}
+/* A phone on its side: the menu starts as icons and scrolls, and people stay
+   on one line. Signing out is in Preferences. */
+@media (min-width: 761px) and (max-height: 500px) {
+  .app[data-mode="hub"] .sidebar nav {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .app[data-mode="hub"] .sidebar.is-compact .wordmark {
+    padding-bottom: 8px;
+  }
+  .app[data-mode="hub"] .sidebar .sidebar-bottom {
+    flex-shrink: 0;
+    margin-top: 0;
+    padding-top: 4px;
+  }
+  .app[data-mode="hub"] .sidebar {
+    padding-block: 8px;
+  }
+  .app[data-mode="hub"] .sidebar .profile {
+    display: none;
+  }
+  .app .page-header.is-stacked .member-chips {
+    flex-wrap: nowrap;
+  }
+}
+
+.weather-form {
+  margin-bottom: 14px;
+}
+.weather-form .other-places {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.other-places legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.other-places .place-row {
+  width: 100%;
+  margin: 0;
+}

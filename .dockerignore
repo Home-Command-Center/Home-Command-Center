@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-demo
+.git
+.env
+backups
+.pnpm-store
+server/*.test.mjs
+server/test-support.mjs

@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+backups
+pnpm-lock.yaml
+Dockerfile
+*.sql
+*.sh
+*.svg
+LICENSE
+docs/internal/design/modes-and-themes.html
+scripts/browser-*.mjs

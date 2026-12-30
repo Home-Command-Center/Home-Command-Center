@@ -1,0 +1,41 @@
+node_modules/
+dist/
+dist-demo/
+.env
+*.log
+.pnpm-store/
+backups/
+
+# Tools and other checkouts
+.DS_Store
+.claude/
+.worktrees/
+
+# Markdown stays local unless it is listed here
+*.md
+!/README.md
+!/CONTRIBUTING.md
+!/CODE_OF_CONDUCT.md
+!/SECURITY.md
+!/.github/PULL_REQUEST_TEMPLATE.md
+!/docs/ACCOUNT_RECOVERY.md
+!/docs/CALENDARS.md
+!/docs/DESIGN.md
+!/docs/FEATURES.md
+!/docs/HTTPS.md
+!/docs/OPERATIONS.md
+!/docs/ROADMAP.md
+!/docs/TESTING.md
+!/docs/THEMES.md
+!/docs/VAULT.md
+!/src/demo/README.md
+
+# Planning papers and working notes, never published
+docs/internal/
+
+# Maintainer tools that need software this project does not provide
+/scripts/browser-*.mjs
+/compose.test.yaml
+
+# Keep local workflows out of commits
+.github/workflows/

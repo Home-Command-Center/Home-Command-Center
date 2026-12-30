@@ -1,0 +1,46 @@
+{
+  "name": "home-command-center",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "test": "node --test src/demo/demo.test.mjs server/auth.test.mjs server/api.test.mjs server/calendars.test.mjs server/caldav.test.mjs server/vault.test.mjs server/offline.test.mjs server/client.test.mjs server/completion-policy.test.mjs server/service-worker.test.mjs server/deployment-secrets.test.mjs server/avatars.test.mjs server/today.test.mjs server/schedule.test.mjs server/stars.test.mjs server/achievements.test.mjs server/habits.test.mjs server/packages.test.mjs server/recovery.test.mjs server/calendar-view.test.mjs server/all-day.test.mjs server/themes.test.mjs server/weather.test.mjs server/setup.test.mjs server/backups.test.mjs server/night.test.mjs server/pool.test.mjs",
+    "test:integration": "INTEGRATION=1 node --test server/*integration.test.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:docker": "node scripts/docker-smoke.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs --all",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
+    "test:auth": "node --test server/auth.test.mjs server/recovery.test.mjs server/accounts.integration.test.mjs server/recovery.integration.test.mjs",
+    "test:calendars": "node --test server/calendars.test.mjs server/caldav.test.mjs server/calendar-adapters.integration.test.mjs",
+    "test:api": "node --test server/api.test.mjs server/completion-policy.test.mjs server/integration.test.mjs server/hardening.integration.test.mjs server/calendar.integration.test.mjs server/http.integration.test.mjs server/modules.integration.test.mjs server/stars.integration.test.mjs server/schedule.integration.test.mjs server/achievements.integration.test.mjs server/habits.integration.test.mjs server/packages.integration.test.mjs server/children.integration.test.mjs",
+    "test:client": "node --test server/offline.test.mjs server/client.test.mjs",
+    "test:vault": "node --test server/vault.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:first-boot": "node scripts/first-boot-smoke.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "ical.js": "^2.2.1",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.35.6",
+    "tsdav": "^2.5.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

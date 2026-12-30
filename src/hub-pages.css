@@ -1,0 +1,2228 @@
+/* Page header (D5) and Overview (D6). Layout only: colours, fonts and radius
+   come from the template tokens. */
+
+/* Title, chips and search, status and main action; description underneath. */
+.page-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title filters actions"
+    "description description description";
+  align-items: center;
+  gap: 4px 20px;
+  margin-bottom: 20px;
+}
+.app .page-header h1 {
+  grid-area: title;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.page-description {
+  grid-area: description;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.page-filters {
+  grid-area: filters;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.page-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.app .page-actions button {
+  min-height: 40px;
+  white-space: nowrap;
+}
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sync-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok-text); /* never the accent: a red dot reads as a fault */
+}
+.sync-status.is-waiting i {
+  background: transparent;
+  border: 2px solid var(--muted);
+}
+
+.member-chips {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.app .member-chips .chip {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.app .member-chips .chip-all {
+  padding-left: 12px;
+}
+.app .member-chips .chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.app .member-chips .chip-add {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+  border-style: dashed;
+  font-size: 16px;
+}
+.app .member-chips .chip {
+  max-width: 100%;
+}
+.member-chips .chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.member-chips .avatar {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+}
+.app .page-search {
+  flex: 0 1 200px;
+  min-width: 130px;
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.add-menu {
+  position: relative;
+}
+.add-options {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.app .add-options button {
+  min-height: 44px;
+  border: 0;
+  border-radius: calc(var(--radius) * 0.7);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.app .add-options button:hover,
+.app .add-options button:focus-visible {
+  background: var(--soft);
+}
+
+/* Overview: Today beside a stack of short cards. */
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.overview-grid > .overview-stack:only-child {
+  grid-column: 1 / -1;
+}
+.overview-stack {
+  display: grid;
+  gap: 16px;
+}
+.overview-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.app .overview-card {
+  min-width: 0;
+  margin: 0;
+}
+.overview-card .card-head {
+  margin-bottom: 10px;
+}
+.overview-card .card-body > p {
+  margin: 6px 0;
+}
+.overview-card .check-row > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.overview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.card-head + .overview-row,
+.overview-card .card-body > .overview-row:first-child {
+  border-top: 0;
+}
+.overview-row strong {
+  font-weight: 600;
+}
+.row-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.star-row .avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+.star-row .progress-track,
+.star-row .row-spacer {
+  flex: 1;
+}
+.weather-now .card-head {
+  margin: 0;
+}
+.weather-now .card-head + .overview-row {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.weather-text {
+  flex: 1;
+  min-width: 0;
+}
+.weather-text small {
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Not everyone fits beside the title (PageHeader measures this). */
+.page-header.is-stacked {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title actions"
+    "description description"
+    "filters filters";
+}
+.is-stacked .page-filters {
+  margin-top: 8px;
+}
+.is-stacked .member-chips {
+  flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  /* Upright tablets: the people get the full width, with the search below. */
+  .is-stacked .page-filters {
+    flex-wrap: wrap;
+  }
+  .is-stacked .member-chips {
+    flex: 1 1 100%;
+  }
+  .app .is-stacked .page-search {
+    flex: 1 1 100%;
+  }
+  .overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  /* Room at the end so the dock never covers the last card. */
+  .app .workspace {
+    padding: 0 16px 96px;
+  }
+  .app .page-actions button {
+    min-height: 44px;
+  }
+  .page-header,
+  .page-header.is-stacked {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title actions"
+      "description description"
+      "filters filters";
+    padding-top: 14px;
+    gap: 4px 10px;
+  }
+  .is-stacked .member-chips {
+    flex-wrap: nowrap;
+  }
+  /* The status and two buttons do not fit beside a title. */
+  .page-header:has(.page-actions > :nth-child(3)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "description" "actions" "filters";
+  }
+  .page-actions:has(> :nth-child(3)) .sync-status {
+    margin-right: auto;
+  }
+  .app .page-header h1 {
+    font-size: 22px;
+    white-space: normal;
+  }
+  .page-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .page-filters {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 8px;
+  }
+  .app .member-chips .chip,
+  .app .page-search {
+    min-height: 44px;
+  }
+  .app .member-chips .chip-add {
+    width: 44px;
+  }
+  .app .page-search {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-size: 16px; /* smaller text makes iOS zoom in */
+  }
+}
+
+/* Cards side by side: two for Routines and Chores, three for Lists and Notes. */
+.page-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.page-columns.thirds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app .module-card {
+  min-width: 0;
+  margin: 0;
+}
+.module-card .card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.app .module-card .card-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.app .module-card .status-pill {
+  flex: none;
+}
+.module-card .overview-row small,
+.chore-line small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.row-name {
+  min-width: 56px;
+}
+
+.chore-line {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.chore-line:last-child {
+  border-bottom: 0;
+}
+.app .chore-line .check-row {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+/* After the shared rows, which let every part of a row grow. */
+.app .chore-line .check-row > :is(.status-pill, .participant-faces) {
+  flex: none;
+  text-decoration: none;
+}
+.chore-line .check-row > span:first-of-type {
+  min-width: 0;
+}
+.app .item-menu {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.routine-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.routine-progress .progress-track {
+  flex: 1;
+}
+.step-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.app .step-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.app .steps-editor {
+  padding: 0;
+  border: 0;
+}
+.steps-editor .step-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 44px;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.event-for .view-chips,
+.member-themes .view-chips,
+.weekday-picker .view-chips {
+  flex-wrap: wrap;
+}
+.event-for {
+  margin-bottom: 14px;
+  margin-top: 14px;
+}
+.event-for .fine,
+.member-themes .fine {
+  margin: 8px 0;
+}
+.app .step-chip[aria-pressed="true"] {
+  background: var(--module-color, var(--accent));
+  color: var(--on-module-color, var(--accent-ink));
+  opacity: 1;
+}
+.app .module-card > .primary {
+  margin-top: 12px;
+}
+.app .routine-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app .note-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.app .add-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app .add-item input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+.add-item input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Meal planner: meals down the side, days across. */
+.meal-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 6px;
+}
+.meal-grid tr > :first-child {
+  width: 80px;
+}
+.meal-grid th {
+  padding: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+.meal-grid th.is-today {
+  color: var(--ink);
+}
+.meal-grid thead span {
+  font-weight: 500;
+}
+/* A height makes the buttons inside able to fill the cell. */
+.meal-grid tbody td {
+  height: 76px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  vertical-align: top;
+}
+.meal-grid tbody td.is-today {
+  border-color: var(--accent-text);
+}
+.app .meal-grid button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.app .meal-grid .meal span {
+  display: block;
+  font-size: 20px;
+}
+.app .meal-grid .meal-empty {
+  height: 100%;
+  color: var(--muted);
+  text-align: center;
+}
+.app .meal-grid button:hover {
+  background: var(--soft);
+}
+
+/* Calendar: view chips and dates, then a tile for each day. */
+.calendar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.view-chips,
+.period-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.period-nav {
+  position: relative;
+  gap: 2px;
+}
+.app .view-chips .chip {
+  margin: 0;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.app .view-chips .chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.app .period-nav .quiet {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  color: var(--ink);
+  font-size: 18px;
+}
+.app .period-nav .range-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.app .period-nav .date-entry {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+}
+/* Only its pop-up is used; the label button opens it. */
+.app .date-picker {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.calendar-days,
+.month-names {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.calendar-day {
+  min-width: 0;
+  min-height: 140px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.calendar-day.is-today {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -1px;
+}
+.app .calendar-day h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.calendar-day h2 span {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+.calendar-day p {
+  margin: 0;
+  font-size: 12px;
+}
+.app .calendar-event {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 5px;
+  padding: 5px 7px;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-left: 4px solid var(--event-colour, var(--module-color));
+  border-radius: 4px;
+  background: color-mix(
+    in srgb,
+    var(--event-colour, var(--module-color)) 14%,
+    var(--surface)
+  );
+  color: var(--ink);
+  font-size: 12px;
+  text-align: left;
+}
+.calendar-event :is(small, strong, span) {
+  display: block;
+  font-size: 12px;
+}
+.calendar-event strong {
+  font-weight: 600;
+}
+.calendar-event .emoji {
+  display: inline;
+  color: inherit;
+}
+.calendar-event :is(small, span) {
+  color: var(--muted);
+  font-weight: 400;
+}
+.month-names {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.calendar-days.month {
+  gap: 4px;
+}
+.month .calendar-day {
+  position: relative;
+  min-height: 96px;
+  padding: 4px;
+}
+.month .is-outside {
+  background: transparent;
+}
+.app .month .day-number {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+.app .month .is-outside .day-number {
+  color: var(--muted);
+}
+.month .calendar-event {
+  margin-bottom: 3px;
+  padding: 2px 5px;
+}
+.month .calendar-event small {
+  display: none;
+}
+.month .calendar-event strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app .month .more {
+  min-height: 24px;
+  padding: 0 5px;
+  font-size: 12px;
+}
+.event-dots {
+  display: none;
+}
+.app :is(.connected-card, .event-people) .participant-faces {
+  margin: 0;
+}
+.app .connected-card {
+  margin-top: 16px;
+}
+.app .connect-calendar {
+  min-height: 44px;
+  padding: 0;
+  color: var(--muted);
+}
+
+.app .item-details {
+  width: min(440px, calc(100vw - 30px));
+}
+.details-body {
+  padding: 20px;
+}
+.details-body p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.details-body .card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app .details-body h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.event-people {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.details-body .actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+@media (max-width: 1000px) {
+  .calendar-days.week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .week .calendar-day {
+    min-height: 0;
+  }
+}
+@media (max-width: 1100px) {
+  .page-columns.thirds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .page-columns,
+  .page-columns.thirds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .app .view-chips .chip,
+  .event-for > button,
+  .app .period-nav .quiet,
+  .app .step-chip,
+  .app .item-menu,
+  .app .week .calendar-event {
+    min-height: 44px;
+  }
+  .app .item-menu {
+    width: 44px;
+  }
+  .period-nav {
+    width: 100%;
+  }
+  .app .add-item input {
+    font-size: 16px; /* smaller text makes iOS zoom in */
+  }
+  .meal-grid {
+    border-spacing: 4px;
+  }
+  .period-nav .range-label {
+    flex: 1;
+  }
+  /* A long badge goes below its heading instead of squeezing it. */
+  .card-head.long-badge {
+    flex-wrap: wrap;
+  }
+  .app .module-card .card-head.long-badge h2 {
+    flex: 1 0 auto;
+  }
+  /* Too narrow for titles: dots, and the whole tile opens the day. */
+  .month .calendar-day {
+    min-height: 56px;
+    text-align: center;
+  }
+  .month :is(.calendar-event, .more) {
+    display: none;
+  }
+  .month .day-number::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .month .event-dots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+  }
+  .event-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--module-color);
+  }
+}
+
+/* Rewards, Household and Preferences: rows with their action at the end. */
+.reward-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.app .module-card .overview-row button,
+.app .member-row > .row-end > button {
+  min-height: 36px;
+  padding: 6px 12px;
+}
+.app .module-card .overview-row {
+  padding: 6px 0;
+}
+.reward-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.app .reward-history {
+  margin-top: 16px;
+}
+.app .achievements {
+  margin-top: 16px;
+}
+.achievements > .card-head {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Two buttons beside it must not break the title mid-word on a phone. */
+.app .achievements > .card-head h2 {
+  flex: 1 0 auto;
+}
+.achievements > h3 {
+  margin: 14px 0 4px;
+}
+.result-facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.result-facts > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 10px;
+}
+.result-facts dt {
+  color: var(--muted);
+}
+.result-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.result-photo img {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.module-card :is(.muted, .fine) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.module-card label {
+  font-size: 13px;
+}
+.module-card h3 {
+  font-size: 15px;
+}
+
+.switch-row label {
+  flex: 1;
+  align-self: stretch;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.switch-row .toggle {
+  padding: 0;
+}
+.app .order-buttons button {
+  min-width: 36px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+.inline-setting {
+  flex-direction: row;
+  justify-content: space-between;
+}
+.app .inline-setting select {
+  width: auto;
+}
+.app .theme-pick {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 10px;
+}
+.module-card .preview-bar {
+  margin-bottom: 10px;
+}
+.app .pin-access {
+  margin-bottom: 16px;
+}
+.settings-columns,
+.household-forms {
+  margin-top: 16px;
+}
+
+/* A large face, who they are, then what you can change. */
+.member-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.card-head + .member-row {
+  border-top: 0;
+}
+.member-row > .avatar {
+  width: 56px;
+  height: 56px;
+}
+.member-info small {
+  font-size: 12px;
+  text-transform: none;
+}
+.invite-link {
+  margin-top: 16px;
+}
+
+/* Private space: one centred panel, wider once it is open. */
+.app .vault-panel {
+  max-width: 480px;
+  margin: 24px auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+.app .vault-panel.is-open {
+  max-width: 850px;
+  padding: 16px;
+  text-align: left;
+}
+.vault-lock {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: var(--soft);
+  font-size: 28px;
+}
+.app .vault-heading h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+}
+.is-open .vault-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.is-open .vault-lock {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border-radius: var(--radius);
+  font-size: 22px;
+}
+.app .is-open .vault-heading h2 {
+  flex: 1;
+  margin: 0;
+}
+.vault-panel form {
+  max-width: 340px;
+  margin: 20px auto 0;
+}
+.vault-panel label {
+  text-align: left;
+  font-size: 13px;
+}
+.vault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.vault-panel .actions {
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .app .theme-pick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app .module-card button,
+  .app .vault-panel button,
+  .app .module-card .overview-row button,
+  .app .member-row > .row-end > button,
+  .app .module-card :is(input:not([type="checkbox"]), select),
+  .app .vault-panel input {
+    min-height: 44px;
+  }
+  .app .order-buttons button {
+    min-width: 44px;
+  }
+  .inline-setting {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .app .inline-setting select {
+    width: 100%;
+  }
+  .module-card :is(input, select),
+  .vault-panel :is(input, textarea) {
+    font-size: 16px; /* smaller text makes iOS zoom in */
+  }
+  /* The buttons go under the name when both do not fit. */
+  .app .reward-row,
+  .app .device-row,
+  .app .reward-history .overview-row {
+    flex-wrap: wrap;
+  }
+  .reward-row .reward-name,
+  .device-row .reward-name {
+    flex-basis: 100%;
+  }
+  .reward-history .reward-name {
+    flex-basis: 150px;
+  }
+  .member-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .member-row > .row-end {
+    grid-column: 2;
+    margin-left: 0;
+  }
+  /* Its options open to the left, so it stays at the right edge. */
+  .member-row > .row-end > .add-menu {
+    margin-left: auto;
+  }
+}
+
+/* The page behind the device mode form is dimmed. */
+.app .mode-form {
+  top: 4vh;
+  gap: 14px;
+  max-height: 92vh;
+  max-height: 92dvh; /* stays above an on-screen keyboard */
+  overflow: auto;
+  box-shadow: 0 0 0 100vmax #0008;
+}
+.mode-form > * {
+  margin: 0;
+}
+.mode-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.app .mode-forgot {
+  justify-self: start;
+}
+@media (min-width: 760px) {
+  .app .mode-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    width: 620px;
+  }
+  .mode-form > :is(h2, p, .toggle, .mode-actions) {
+    grid-column: 1 / -1;
+  }
+  .app .mode-forgot {
+    grid-column: 2;
+  }
+}
+.app .toggle {
+  text-transform: none;
+}
+
+/* Phone: a bottom bar, and a sheet above it for the other pages (D10). */
+.phone-dock {
+  display: none;
+}
+@media (max-width: 760px) {
+  .phone-dock {
+    display: block;
+    position: fixed;
+    z-index: 30;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .mobile-dock {
+    display: flex;
+    padding: 6px 4px max(6px, env(safe-area-inset-bottom));
+  }
+  .app .phone-dock button {
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+  .app .mobile-dock button {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 4px 2px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .phone-dock .nav-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: color-mix(
+      in srgb,
+      var(--module-color, var(--accent)) 18%,
+      var(--surface)
+    );
+    font-size: 17px;
+    line-height: 1;
+  }
+  .app .mobile-dock :is([aria-current], .is-current) {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .mobile-dock :is([aria-current], .is-current) .nav-icon {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .more-sheet {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-height: 70vh;
+    padding: 14px 16px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .app .more-sheet button {
+    gap: 10px;
+    min-height: 54px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: 14px;
+    text-align: left;
+  }
+  .app .more-sheet [aria-current] {
+    border-color: var(--accent-text);
+    background: var(--soft);
+  }
+  .app .more-sheet .sheet-switch {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .app .overview-grid button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Wall strip, shared by Family Board and Calendar Display (D11). */
+.app.wall-display {
+  max-width: 100vw;
+  padding: 0;
+  overflow-x: clip;
+}
+.wall-display > main {
+  padding: 24px 26px;
+}
+.wall-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 26px;
+  border-bottom: 1px solid var(--line);
+}
+.app .wall-strip h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(30px * var(--wall));
+  font-weight: 600;
+}
+.wall-members,
+.wall-members > span,
+.wall-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.wall-members {
+  gap: 6px 16px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: calc(15px * var(--wall));
+}
+.wall-members > span {
+  gap: 7px;
+}
+.wall-members .avatar {
+  width: 28px;
+  height: 28px;
+  font-size: calc(13px * var(--wall));
+}
+.wall-meta {
+  justify-content: flex-end;
+  gap: 10px 16px;
+  color: var(--muted);
+  font-size: calc(17px * var(--wall));
+}
+.app .wall-meta button {
+  min-height: 48px;
+  font-size: calc(14px * var(--wall));
+}
+.wall-clock {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: calc(48px * var(--wall));
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .wall-display > main {
+    padding: 14px;
+  }
+  .wall-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+  .app .wall-strip h1 {
+    font-size: 24px;
+  }
+  .wall-meta {
+    justify-content: flex-start;
+  }
+  .wall-clock {
+    font-size: 36px;
+  }
+}
+/* Tablets: the date and time share the first row, so neither wraps. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .wall-strip {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 26px;
+  }
+  .wall-strip > div:first-child {
+    display: contents;
+  }
+  .app .wall-strip h1 {
+    grid-column: 1 / -1;
+    padding-right: 230px;
+    line-height: 48px;
+  }
+  .wall-members {
+    margin: 0;
+  }
+  .wall-clock {
+    position: absolute;
+    top: 12px;
+    right: 26px;
+  }
+}
+/* Upright tablets: the buttons move below when the people need the width. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .wall-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .app .wall-strip h1 {
+    flex: 1 1 100%;
+  }
+  .wall-members {
+    flex: 1 1 auto;
+  }
+  .wall-meta {
+    margin-left: auto;
+  }
+}
+/* Landscape tablets: the state and weather move up beside the date, so the
+   people get the width that is left beside the buttons. */
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .wall-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .wall-meta {
+    display: contents;
+  }
+  .app .wall-strip h1 {
+    margin-right: auto;
+    padding-right: 0;
+  }
+  .wall-clock {
+    position: static;
+    order: 1;
+  }
+  .wall-members {
+    order: 2;
+    flex: 1 1 60%;
+  }
+  .wall-meta > button {
+    order: 3;
+  }
+}
+.wall-meta .status-pill {
+  padding: 6px 14px;
+  font-size: 15px;
+}
+
+/* On computers the Overview fits the window. A long list scrolls inside its
+   card. People who add more cards below still scroll the page. */
+@media (min-width: 901px) and (min-height: 600px) {
+  .app .workspace:has(> .overview-grid):not(:has(> .overview-extra)) {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding-bottom: 20px;
+  }
+  .workspace:has(> .overview-grid):not(:has(> .overview-extra)) > footer {
+    display: none;
+  }
+  .workspace:not(:has(> .overview-extra)) > .overview-grid {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr);
+    /* Under this the cards would cover each other, so the page scrolls. */
+    min-height: 440px;
+  }
+  .workspace:not(:has(> .overview-extra)) .overview-grid > .overview-card,
+  .workspace:not(:has(> .overview-extra)) .overview-stack {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    min-height: 0;
+  }
+  .workspace:not(:has(> .overview-extra)) .overview-stack > * {
+    flex: none;
+  }
+  .workspace:not(:has(> .overview-extra))
+    .overview-stack
+    > [data-module="chores"] {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 150px;
+  }
+  /* A household with many children scrolls inside Stars. */
+  .workspace:not(:has(> .overview-extra))
+    .overview-stack
+    > [data-module="rewards"] {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 130px;
+  }
+  .workspace:not(:has(> .overview-extra)) .overview-card > .card-body {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .overview-grid .today-entry {
+    margin: 8px 0;
+    padding: 10px 14px;
+  }
+}
+/* Invitations have more fields than sign-in. */
+@media (min-width: 801px) {
+  .auth-main:has(.is-long) {
+    padding-block: 20px;
+  }
+  .auth-card.is-long {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 440px;
+  }
+  .auth-card.is-long > * {
+    grid-column: 1 / -1;
+  }
+  .auth-card.is-long > label:has([name="name"], [name="token"]),
+  .auth-card.is-long:has([name="confirmPassword"])
+    > label:has([name="password"], [name="confirmPassword"]) {
+    grid-column: auto;
+  }
+  .auth-card.is-long > .muted {
+    margin: 0;
+  }
+  .auth-card.is-long > .kicker {
+    display: none;
+  }
+}
+
+/* Laptop-height windows: Tonight and Stars share a row, so chores get the room. */
+@media (min-width: 901px) and (min-height: 600px) and (max-height: 920px) {
+  .app .workspace {
+    padding-top: 16px;
+  }
+  .workspace:not(:has(> .overview-extra))
+    .overview-stack:has(
+      > [data-module="meals"] + [data-module="rewards"],
+      > [data-module="rewards"] + [data-module="meals"]
+    ) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(150px, max-content) minmax(
+        130px,
+        max-content
+      );
+    align-content: start;
+    height: 100%;
+  }
+  .workspace:not(:has(> .overview-extra))
+    .overview-stack:has(> [data-module="chores"]:last-child) {
+    grid-template-rows: auto minmax(130px, max-content) minmax(
+        150px,
+        max-content
+      );
+  }
+  .overview-stack > .weather-now,
+  .overview-stack > [data-module="chores"] {
+    grid-column: 1 / -1;
+  }
+  .overview-stack > [data-module="chores"] {
+    align-self: start;
+    max-height: 100%;
+  }
+  .overview-grid,
+  .overview-stack {
+    gap: 12px;
+  }
+  .app .overview-grid .overview-card {
+    padding: 12px 14px;
+  }
+  .overview-card .card-head {
+    margin-bottom: 4px;
+  }
+  .overview-grid .today-entry {
+    margin: 6px 0;
+    padding: 7px 12px;
+  }
+  .overview-grid .check-row,
+  .overview-grid .overview-row {
+    min-height: 38px;
+    padding-block: 4px;
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .app[data-mode="hub"] .sidebar {
+    padding-block: 12px;
+  }
+  .app[data-mode="hub"] .sidebar nav button,
+  .app[data-mode="hub"] .sidebar-bottom > button {
+    min-height: 36px;
+    padding-block: 3px;
+  }
+  .app[data-mode="hub"] .household-label {
+    margin-bottom: 8px;
+  }
+}
+
+/* Half-width cards in narrower windows keep the numbers and drop the extras. */
+@media (min-width: 901px) and (max-width: 1360px) and (min-height: 600px) and (max-height: 920px) {
+  .overview-stack > [data-module="rewards"] .progress-track {
+    display: none;
+  }
+  /* The count goes under the name, so neither pushes the other out. */
+  .overview-stack > [data-module="rewards"] .star-row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-content: center;
+    gap: 0 10px;
+  }
+  .overview-stack > [data-module="rewards"] .star-row .avatar {
+    grid-row: 1 / 3;
+  }
+  .overview-stack > [data-module="rewards"] .star-row .row-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overview-stack > [data-module="rewards"] .star-row strong {
+    grid-column: 2;
+    font-size: 13px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1120px) and (min-height: 600px) and (max-height: 920px) {
+  .overview-stack
+    > :is([data-module="meals"], [data-module="rewards"])
+    .emoji-tile {
+    display: none;
+  }
+}
+
+/* Family Board (D12). --wall scales the type for bigger screens. */
+.wall-display {
+  --wall: 1;
+}
+.app .family-board {
+  display: grid;
+  grid-template-columns: calc(380px * var(--wall)) minmax(0, 1fr);
+  padding: 0;
+}
+.board-today {
+  padding: 20px 22px;
+  border-right: 1px solid var(--line);
+}
+.board-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px 24px;
+}
+.app :is(.family-board, .calendar-display) h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: calc(23px * var(--wall));
+  font-weight: 600;
+}
+.family-board h2 small {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: calc(13px * var(--wall));
+  font-weight: 500;
+}
+.wall-display > main p {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(16px * var(--wall));
+}
+.app .board-today .today-entry {
+  grid-template-columns: calc(78px * var(--wall)) 40px minmax(0, 1fr) auto;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 11px 13px;
+}
+.app .board-today .today-entry :is(strong, time) {
+  font-size: calc(17px * var(--wall));
+}
+.app .board-today .today-entry .avatar:not(:only-child) {
+  width: 24px;
+  height: 24px;
+  margin-left: -10px;
+}
+.app .board-today .today-entry .avatar:first-child {
+  margin-left: 0;
+}
+.app .board-today .today-entry small {
+  font-size: calc(13px * var(--wall));
+}
+.board-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.board-days > section {
+  min-width: 0;
+  min-height: calc(150px * var(--wall));
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.board-days > .is-today {
+  outline: 2px solid var(--accent-text);
+}
+.app .board-days h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: calc(17px * var(--wall));
+  font-weight: 600;
+}
+.board-days h3 span {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+.board-event {
+  margin-bottom: 6px;
+  padding: 5px 7px;
+  border-left: 4px solid var(--tint, var(--accent));
+  border-radius: 5px;
+  background: color-mix(
+    in srgb,
+    var(--tint, var(--accent)) 16%,
+    var(--surface)
+  );
+}
+/* Finished events fade, but stay readable at 4.5:1 in every template. */
+.board-event.past {
+  opacity: 0.75;
+}
+.board-event strong {
+  display: block;
+  font-size: calc(14px * var(--wall));
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.board-event > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 4px;
+  margin-top: 3px;
+}
+.board-event small {
+  font-size: calc(12px * var(--wall));
+}
+.board-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.app .board-card > h2,
+.app .board-card h3 {
+  color: color-mix(in srgb, var(--module-color) 45%, var(--ink));
+}
+.app .board-card > h2 {
+  margin-bottom: 4px;
+  font-size: calc(20px * var(--wall));
+}
+.app .board-card h3 {
+  margin: 14px 0 0;
+  font-size: calc(17px * var(--wall));
+}
+.app .family-board .check-row,
+.board-dinner {
+  min-height: 48px;
+  font-size: calc(17px * var(--wall));
+}
+.app .family-board .check-row input[type="checkbox"] {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  flex-basis: 26px;
+}
+.app .family-board .check-row input[type="checkbox"]:checked::after {
+  margin: 2px 0 0 7px;
+}
+.app .family-board .status-pill {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: calc(13px * var(--wall));
+}
+.app .family-board .check-row {
+  gap: 10px;
+  line-height: 1.25;
+}
+.board-dinner {
+  display: grid;
+  grid-template-columns: auto calc(62px * var(--wall)) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.board-dinner:last-child {
+  border-bottom: 0;
+}
+.board-dinner small {
+  color: var(--muted);
+  font-size: calc(14px * var(--wall));
+}
+.board-dinner strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1600px) and (min-height: 850px) {
+  .wall-display {
+    --wall: 1.25;
+  }
+}
+@media (min-width: 2400px) and (min-height: 1200px) {
+  .wall-display {
+    --wall: 1.7;
+  }
+}
+/* Says how many items a list that scrolls still hides (BoardScroll.tsx). */
+.board-list {
+  position: relative;
+}
+.board-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 28px;
+  display: grid;
+  place-items: end center;
+  background: linear-gradient(transparent, var(--behind, var(--surface)) 35%);
+  color: var(--ink);
+  font-size: calc(13px * var(--wall));
+  font-weight: 600;
+  line-height: 18px;
+  pointer-events: none;
+}
+.board-today {
+  --behind: var(--bg);
+}
+/* Landscape: the board fills the screen; long lists scroll in their own box. */
+@media (min-width: 1181px) and (min-height: 640px),
+  (min-width: 1001px) and (max-width: 1180px) and (min-height: 600px) {
+  .app.wall-display:has(> .family-board) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 100vh;
+  }
+  .family-board {
+    flex: 1;
+    min-height: 0;
+  }
+  .family-board .board-today,
+  .board-week,
+  .board-days > section,
+  .board-card,
+  .family-board .board-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .family-board .board-list {
+    flex: 1;
+  }
+  .board-side {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 0;
+  }
+  .board-days,
+  .board-cards {
+    flex: 1;
+    min-height: 0;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .board-days > section {
+    min-height: 0;
+  }
+  .family-board .board-scroll {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scroll-padding-bottom: 32px;
+    scrollbar-width: thin;
+  }
+}
+/* Small landscape tablets: the week runs across the top, and Today stands
+   beside the cards, so every part is on the screen. */
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .app .family-board {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 20px;
+  }
+  .app .family-board:has(> .board-side > .board-week) {
+    grid-template-rows: minmax(0, 3fr) minmax(0, 4fr);
+  }
+  .board-side {
+    display: contents;
+  }
+  .board-week {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .family-board .board-today {
+    padding: 0;
+    border: 0;
+  }
+  .app .family-board h2 {
+    margin-bottom: 8px;
+  }
+  .app .family-board .board-today .today-entry {
+    margin-bottom: 8px;
+    padding: 8px 11px;
+  }
+  .board-cards {
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .board-cards:has(> :nth-child(3)) {
+    grid-template-columns: minmax(0, 17fr) minmax(0, 23fr) minmax(0, 17fr);
+  }
+  .app .board-card {
+    padding: 12px;
+  }
+  .board-days > section {
+    padding: 8px;
+  }
+  .app .calendar-display > .board-today {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+  .app .calendar-display .today-entry {
+    margin-bottom: 8px;
+    padding: 8px 11px;
+  }
+  /* The day stands above the dish, which then has room. */
+  .board-dinner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 8px;
+    padding: 6px 0;
+  }
+  .board-dinner .emoji {
+    grid-row: 1 / 3;
+  }
+}
+/* Upright tablets: Today and the cards first, then the week in wider tiles. */
+@media (max-width: 1000px) {
+  .app .family-board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+  .board-side {
+    display: contents;
+  }
+  .board-week {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .board-card[data-module="chores"] {
+    order: -1;
+  }
+  .board-days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .board-days > section {
+    min-height: 110px;
+  }
+  .board-today {
+    padding: 0;
+    border: 0;
+  }
+  .board-cards {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+}
+@media (max-width: 760px) {
+  .app .family-board {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+  .board-week,
+  .board-card[data-module="chores"] {
+    order: 0;
+  }
+  .board-days {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board-days > section {
+    min-height: 0;
+  }
+  .app .board-today .today-entry {
+    grid-template-columns: 66px 40px minmax(0, 1fr);
+  }
+}
+
+/* Calendar Display (D13): an hour grid beside what is still to come. */
+.app .calendar-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(360px * var(--wall));
+  padding: 0;
+}
+.calendar-display > .board-today {
+  border: 0;
+}
+.day-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 26px;
+  border-right: 1px solid var(--line);
+}
+.all-day {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px calc(64px * var(--wall));
+}
+.day-hours {
+  position: relative;
+  flex: 1;
+  min-height: calc(var(--hours) * 32px);
+}
+.day-hour {
+  position: absolute;
+  right: 0;
+  left: 0;
+  padding-top: 3px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(13px * var(--wall));
+}
+.day-blocks {
+  position: absolute;
+  inset: 0 0 0 calc(64px * var(--wall));
+}
+.app .day-block {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 3px 10px;
+  overflow: hidden;
+  border: 0 solid var(--tint, var(--accent));
+  border-left-width: 5px;
+  border-radius: min(var(--radius), 10px);
+  --fill: color-mix(in srgb, var(--tint, var(--accent)) 20%, var(--surface));
+  background: var(--fill);
+}
+/* Text sits on the "now" line instead of being struck through by it. */
+.day-block > :not(.day-text),
+.day-text > * {
+  position: relative;
+  z-index: 3;
+  background: var(--fill);
+}
+.app .day-blocks > .day-block {
+  container-type: inline-size;
+  position: absolute;
+  min-height: calc(27px * var(--wall));
+  border-top: 1px solid var(--bg);
+  border-bottom: 1px solid var(--bg);
+}
+.day-block.past {
+  opacity: 0.75;
+}
+.day-block.past small {
+  color: var(--ink);
+}
+.day-text {
+  display: contents;
+}
+.day-block strong {
+  overflow: hidden;
+  font-size: calc(17px * var(--wall));
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.day-block small {
+  flex: 0 10000 auto; /* the time gives way before the title */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--muted) 75%, var(--ink));
+  font-size: calc(13px * var(--wall));
+}
+.day-block.shared small {
+  order: 1; /* on the Calendar page the title comes first */
+}
+.calendar-display .day-block.shared small {
+  flex: none; /* on a wall the start time always stays */
+  order: 0;
+}
+.day-block .participant-faces {
+  order: 2;
+  margin-left: auto;
+}
+.day-block .participant-faces .avatar {
+  width: 22px;
+  height: 22px;
+}
+.day-now {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  left: calc(56px * var(--wall));
+  height: 2px;
+  background: var(--accent-text);
+}
+.day-now::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+@media (min-width: 1001px) {
+  .app.wall-display:has(> .calendar-display) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 100vh;
+  }
+  .calendar-display {
+    flex: 1;
+  }
+}
+@media (max-width: 1000px) {
+  .app .calendar-display {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .day-view {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .calendar-display > .board-today {
+    padding: 20px 26px;
+  }
+}
+@media (max-width: 760px) {
+  .day-view,
+  .calendar-display > .board-today {
+    padding: 14px;
+  }
+  .day-block strong {
+    font-size: 15px;
+  }
+}
+/* Narrow side-by-side events keep the title; the time and faces give way.
+   Both are in the Still to come list too. */
+@container (max-width: 200px) {
+  .day-block .participant-faces {
+    margin-left: -6px;
+  }
+  .day-block small {
+    display: none;
+  }
+}
+@container (max-width: 130px) {
+  .day-block .participant-faces {
+    display: none;
+  }
+}
+
+/* Tablets: events side by side run their title and start time over two lines.
+   They are drawn taller than they last, but never over the next event. */
+@media (min-width: 761px) and (max-width: 1280px) {
+  .app.wall-display .day-blocks > .day-block.shared {
+    container-type: size;
+    min-height: max(27px, min(50px, var(--room)));
+  }
+  .calendar-display .shared .day-text {
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-height: 1.2;
+    position: relative;
+    z-index: 3;
+  }
+  .calendar-display .shared .day-text > * {
+    display: inline;
+    position: static; /* otherwise the title's background covers the "…" */
+    overflow-wrap: anywhere;
+    line-height: inherit;
+    white-space: normal;
+  }
+  .calendar-display .shared .day-text small {
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  @container (min-height: 40px) {
+    .calendar-display .shared .day-text {
+      -webkit-line-clamp: 2;
+    }
+  }
+}
+/* Upright tablets: Still to come runs in two columns, so the page fits. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .app.wall-display:has(> .calendar-display) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 100vh;
+  }
+  .app .calendar-display {
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .calendar-display .day-view,
+  .app .calendar-display > .board-today {
+    padding: 14px 26px;
+  }
+  .calendar-display .day-hours {
+    min-height: calc(var(--hours) * 30px);
+  }
+  .calendar-display .board-scroll {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .app .calendar-display .today-entry {
+    margin: 0;
+  }
+}
+
+/* The Calendar page's Day view uses the same grid; its events open. */
+.app .calendar-day-view {
+  --wall: 1;
+  display: flex;
+  flex-direction: column;
+}
+.calendar-day-view > .muted {
+  margin: 0 0 12px;
+}
+.calendar-day-view .day-hours {
+  flex: none;
+  height: calc(var(--hours) * 42px);
+}
+.app button.day-block {
+  color: var(--ink);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+.all-day .day-block small {
+  flex: none;
+}
+.app .all-day > button.day-block {
+  min-height: 32px;
+}
+.app button.day-block:hover:not(:disabled) {
+  --fill: color-mix(in srgb, var(--tint, var(--accent)) 32%, var(--surface));
+  background: var(--fill);
+}
+@media (max-width: 760px) {
+  .calendar-day-view .day-hours {
+    height: calc(var(--hours) * 54px);
+  }
+  .app .day-blocks > button.day-block {
+    min-height: 40px;
+  }
+}
+
+/* Preferences: who is signed in, and the way out. */
+.app .account-card {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.account-card .reward-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* "Are you sure?" in the app's own style. */
+.confirm-dialog .details-body p {
+  color: var(--muted);
+}
+.confirm-dialog .actions {
+  margin-top: 20px;
+}
+.app .confirm-dialog .confirm-danger {
+  border-color: #b3404f;
+  background: #b3404f;
+  color: #fff;
+}

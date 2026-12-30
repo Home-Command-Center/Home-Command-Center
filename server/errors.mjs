@@ -1,0 +1,6 @@
+export function fail(status, message, code) {
+  const error = new Error(message);
+  error.status = status;
+  if (code) error.code = code;
+  throw error;
+}

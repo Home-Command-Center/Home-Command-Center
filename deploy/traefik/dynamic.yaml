@@ -1,0 +1,17 @@
+# File-provider snippet for an EXISTING Traefik instance. Replace the hostname
+# and ensure Traefik and app share a private Docker network.
+http:
+  routers:
+    household:
+      rule: Host(`home.example.com`)
+      entryPoints:
+        - websecure
+      service: household
+      tls:
+        certResolver: letsencrypt
+  services:
+    household:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://app:8080

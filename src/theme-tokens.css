@@ -1,0 +1,83 @@
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/sora/wght.css";
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+
+.app {
+  font-family: var(--font-body, "Figtree Variable", system-ui, sans-serif);
+  --card-radius: var(--radius);
+}
+
+.app .panel,
+.app .sidebar .nav-icon {
+  border-radius: var(--radius);
+}
+
+.app button,
+.app input,
+.app select,
+.app textarea {
+  font-family: inherit;
+}
+
+.app h1,
+.app h2,
+.app h3,
+.app .wordmark {
+  font-family: var(--font-display, "Fraunces Variable", Georgia, serif);
+}
+
+.app [data-module="calendar"] {
+  --module-color: var(--module-calendar);
+  --on-module-color: var(--on-module-calendar);
+}
+.app [data-module="routines"] {
+  --module-color: var(--module-routines);
+  --on-module-color: var(--on-module-routines);
+}
+.app [data-module="chores"] {
+  --module-color: var(--module-chores);
+  --on-module-color: var(--on-module-chores);
+}
+.app [data-module="meals"] {
+  --module-color: var(--module-meals);
+  --on-module-color: var(--on-module-meals);
+}
+.app [data-module="lists"] {
+  --module-color: var(--module-lists);
+  --on-module-color: var(--on-module-lists);
+}
+.app [data-module="notes"] {
+  --module-color: var(--module-notes);
+  --on-module-color: var(--on-module-notes);
+}
+.app [data-module="rewards"] {
+  --module-color: var(--module-rewards);
+  --on-module-color: var(--on-module-rewards);
+}
+
+.app .sidebar [data-module] .nav-icon {
+  background: color-mix(
+    in srgb,
+    var(--module-color, var(--accent)) 18%,
+    var(--surface)
+  );
+  color: var(--ink);
+}
+
+.app .workspace[data-module] .card-head h2,
+.app .workspace[data-module] .panel > h2 {
+  color: color-mix(in srgb, var(--module-color, var(--ink)) 45%, var(--ink));
+}
+
+.app .workspace[data-module] .progress-bar > span,
+.app .workspace[data-module] .progress-fill,
+.app .workspace[data-module] progress::-webkit-progress-value {
+  background: var(--module-color, var(--accent));
+}
+
+.app .workspace[data-module] progress,
+.app .workspace[data-module] input[type="checkbox"] {
+  accent-color: var(--module-color, var(--accent));
+}

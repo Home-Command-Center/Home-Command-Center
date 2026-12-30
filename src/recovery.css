@@ -1,0 +1,50 @@
+/* Account recovery: the saved code, reset links and what people are told. */
+.app .recovery .recovery-code {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font:
+    600 17px/1.7 ui-monospace,
+    monospace;
+  /* One tap selects all of it. */
+  -webkit-user-select: all;
+  user-select: all;
+}
+.app .recovery h3 {
+  margin: 20px 0 4px;
+}
+.app .recovery .overview-row small {
+  display: block;
+}
+.recovery-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.recovery-notice > span {
+  flex: 1 1 240px;
+}
+.recovery-notice small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.app .recovery-notice button {
+  min-height: 44px;
+}
+.auth-card .auth-done {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.auth-card button {
+  min-height: 44px;
+}
