@@ -63,8 +63,9 @@ fix/pin-relock-after-expiry
 docs/https-guide
 ```
 
-Changes land through reviewed pull requests, not direct pushes to `main`. There
-is no automatic CI yet, so say in the pull request which checks you ran.
+Changes land through reviewed pull requests, not direct pushes to `main`. GitHub
+runs the automatic checks on every pull request. Say in the pull request what else
+you checked.
 
 ## Commit messages
 
@@ -151,8 +152,8 @@ Fixes #57
 
 ### Review and merging
 
-- A maintainer reviews every pull request and runs the checks before merging,
-  because there is no CI yet.
+- A maintainer reviews every pull request, and the automatic checks must pass
+  before merging.
 - Changes to authentication, sessions, the vault, permissions or credential
   storage get a closer review, from a second person where possible.
 - Reply to every review comment, either with a change or an explanation;

@@ -37,8 +37,9 @@ remain available for review/export.
 Desktop emulation does not establish real phone HTTPS/PWA installation or physical
 wall-display readability/inactivity behavior. Live calendar credentials, actual
 phone/wall hardware, independent security review and prior-image rollback remain
-release gates in the [roadmap](ROADMAP.md). There is no automatic CI yet, so run
-the checks above yourself before opening a pull request.
+release gates in the [roadmap](ROADMAP.md). GitHub runs the formatting,
+`verify --integration`, Docker smoke and first-boot checks on every pull request.
+Run `pnpm verify` yourself first to find problems sooner.
 
 `pnpm test:first-boot` checks a first installation using two disposable Compose projects on ports
 8085/8086 (override `FIRST_BOOT_PORT` and `FIRST_BOOT_RESTORE_PORT` if needed).
