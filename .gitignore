@@ -36,6 +36,3 @@ docs/internal/
 # Maintainer tools that need software this project does not provide
 /scripts/browser-*.mjs
 /compose.test.yaml
-
-# Keep local workflows out of commits
-.github/workflows/
