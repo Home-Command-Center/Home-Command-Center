@@ -92,7 +92,7 @@ test("demo sign-in, edit, completion and reset leave real offline data alone", a
   assert.equal((await request("/recovery")).links.length, 0);
   resetDemo();
   assert.equal(reloaded, true);
-  assert.equal(values.has("hcc-demo-v4"), false);
+  assert.equal(values.has("hcc-demo-v5"), false);
   assert.equal(values.get("hcc-shared-cache-v2"), "unsynced-real-cache");
   assert.equal(values.get("hcc-shared-pending-v2:real"), "unsynced-real-edit");
   assert.equal(values.get("hcc-sidebar"), "compact");
@@ -429,7 +429,7 @@ test("a first visit opens as Jane, and signing out stays signed out", async () =
   await openSample();
   await assert.rejects(request("/bootstrap"), { status: 401 });
   resetDemo();
-  assert.equal(values.has("hcc-demo-v4"), false);
+  assert.equal(values.has("hcc-demo-v5"), false);
   await openSample();
   assert.equal((await request("/bootstrap")).me.name, "Jane");
 });
@@ -441,4 +441,14 @@ test("a wall screen is still a wall screen after a reload", async () => {
   const state = await request("/bootstrap");
   assert.equal(state.display, true);
   assert.equal(state.me, null);
+});
+
+test("a signed-out visit saved by the older demo does not block the new one", async () => {
+  const { values } = storage();
+  values.set("hcc-demo-v4", JSON.stringify({ me: null }));
+  installDemoAdapter(demoRequest);
+  await openSample();
+  assert.equal((await request("/bootstrap")).me.name, "Jane");
+  assert.equal(values.has("hcc-demo-v4"), false);
+  assert.equal(values.get("hcc-shared-cache-v2"), "unsynced-real-cache");
 });
