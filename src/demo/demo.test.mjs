@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { installDemoAdapter, request } from "../api.ts";
-import { demoRequest, resetDemo } from "./index.ts";
+import { demoRequest, openSample, resetDemo } from "./index.ts";
 
 function storage() {
   const values = new Map([
@@ -417,4 +417,28 @@ test("too few stars are refused and preferences survive signing out", async () =
     (await request("/bootstrap")).me.preferences.theme,
     "sunset-coral",
   );
+});
+
+test("a first visit opens as Jane, and signing out stays signed out", async () => {
+  const { values } = storage();
+  globalThis.location = { reload() {} };
+  installDemoAdapter(demoRequest);
+  await openSample();
+  assert.equal((await request("/bootstrap")).me.name, "Jane");
+  await request("/logout", "POST", {});
+  await openSample();
+  await assert.rejects(request("/bootstrap"), { status: 401 });
+  resetDemo();
+  assert.equal(values.has("hcc-demo-v4"), false);
+  await openSample();
+  assert.equal((await request("/bootstrap")).me.name, "Jane");
+});
+
+test("a wall screen is still a wall screen after a reload", async () => {
+  await signedIn();
+  await request("/display", "POST", {});
+  await openSample();
+  const state = await request("/bootstrap");
+  assert.equal(state.display, true);
+  assert.equal(state.me, null);
 });

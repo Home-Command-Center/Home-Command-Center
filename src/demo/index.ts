@@ -315,6 +315,16 @@ function save(value: DemoState) {
     /* session only */
   }
 }
+/** On a first visit or after a reset, opens the sample household as Jane.
+ *  A saved visit is left as it was, so signing out and wall screens still work. */
+export async function openSample() {
+  try {
+    if (localStorage.getItem(KEY)) return;
+  } catch {
+    return; // Without storage there is no signed-in visit to keep.
+  }
+  await demoRequest("/login", "POST", { email: "jane@example.test" });
+}
 export function resetDemo() {
   localStorage.removeItem(KEY);
   localStorage.removeItem("hcc-demo-v3");
