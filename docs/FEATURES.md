@@ -222,8 +222,10 @@ finished by each person once.
 - Every member has their own notes, private by default, with the option to
   share with the household.
 - Private notes are hidden from all other members, **including admins**, in
-  the app and in exports. (They are stored unencrypted in the database; for
-  content even the server shouldn't be able to read, use the vault.)
+  the app and in exports. An admin could still make a reset link and use it to
+  sign in as that person, who is told about it
+  ([how](ACCOUNT_RECOVERY.md)). (Notes are stored unencrypted in the database;
+  for content even the server shouldn't be able to read, use the vault.)
 
 ## 10. Private vault (mental-load space)
 
