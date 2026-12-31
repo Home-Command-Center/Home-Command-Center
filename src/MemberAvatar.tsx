@@ -17,7 +17,7 @@ export default function MemberAvatar({ member }: { member: Member }) {
         <img
           src={
             demoActive() || failed
-              ? "/avatar-fallback.svg"
+              ? import.meta.env.BASE_URL + "avatar-fallback.svg"
               : "/api/members/" +
                 member.id +
                 "/avatar?v=" +

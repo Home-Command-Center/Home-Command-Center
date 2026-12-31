@@ -82,6 +82,11 @@ jobs:
         run: |
           node --test src/demo/demo.test.mjs
           pnpm exec vite build --config src/demo/vite.config.ts
+      - name: Keep the demo for publishing
+        if: github.ref == 'refs/heads/main' && github.repository == 'Home-Command-Center/Home-Command-Center'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist-demo
 
   docker:
     name: Docker image
@@ -101,3 +106,23 @@ jobs:
         run: node scripts/docker-smoke.mjs
       - name: First start with no settings
         run: node scripts/first-boot-smoke.mjs
+
+  # Publishes the demo from main once every check above has passed.
+  demo:
+    name: Publish demo
+    if: github.ref == 'refs/heads/main' && github.repository == 'Home-Command-Center/Home-Command-Center'
+    needs: [secrets, application, docker]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: publish-demo
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
