@@ -15,15 +15,17 @@
 }
 .demo-banner button {
   font: inherit;
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
+  font-weight: 650;
+  color: var(--surface, #fff);
+  background: var(--ink, #25312d);
+  border: 1px solid var(--ink, #25312d);
   border-radius: 0.5rem;
-  padding: 0.35rem 0.7rem;
+  min-height: 44px;
+  padding: 0.35rem 1rem;
   cursor: pointer;
 }
 .demo-banner button:focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--ink, #25312d);
   outline-offset: 2px;
 }
 .demo-avatar {
