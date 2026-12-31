@@ -3,7 +3,9 @@ import { reaches, type Needed, type Result } from "../schoolResults.ts";
 import { addDays } from "../../server/habit-rules.mjs";
 import { habitRequest, type DemoHabit } from "./habits.ts";
 
-const KEY = "hcc-demo-v4";
+const KEY = "hcc-demo-v5";
+// Visits saved by earlier demos. v4 kept a signed-out visit as soon as it opened.
+const OLD_KEYS = ["hcc-demo-v4", "hcc-demo-v3", "hcc-demo-v2", "hcc-demo-v1"];
 const habitId = "a0000000-0000-4000-8000-000000000010";
 const goalId = "a0000000-0000-4000-8000-000000000011";
 const members: Bootstrap["members"] = [
@@ -319,6 +321,7 @@ function save(value: DemoState) {
  *  A saved visit is left as it was, so signing out and wall screens still work. */
 export async function openSample() {
   try {
+    for (const key of OLD_KEYS) localStorage.removeItem(key);
     if (localStorage.getItem(KEY)) return;
   } catch {
     return; // Without storage there is no signed-in visit to keep.
@@ -327,9 +330,7 @@ export async function openSample() {
 }
 export function resetDemo() {
   localStorage.removeItem(KEY);
-  localStorage.removeItem("hcc-demo-v3");
-  localStorage.removeItem("hcc-demo-v2");
-  localStorage.removeItem("hcc-demo-v1");
+  for (const key of OLD_KEYS) localStorage.removeItem(key);
   location.reload();
 }
 const unavailable = (): never => {
