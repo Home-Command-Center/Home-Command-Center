@@ -11,6 +11,9 @@ private encrypted space for each person.
 > but some checks on real devices and an independent security review are still open.
 > See the [roadmap](docs/ROADMAP.md).
 
+**[Try the demo](https://home-command-center.github.io/Home-Command-Center/)**. It runs in your browser with a sample family and
+needs no account.
+
 ![The Overview page on a computer](docs/images/overview.jpg)
 
 Stack: React + TypeScript, Node.js, PostgreSQL, Docker Compose · License:
@@ -155,7 +158,7 @@ pnpm format:check
 Integration tests use their own temporary schemas and clean up after
 themselves.
 
-To try the app without a server, build the [browser-only demo](src/demo/README.md).
+To run the demo yourself, build the [browser-only demo](src/demo/README.md).
 
 ## Contributing and roadmap
 

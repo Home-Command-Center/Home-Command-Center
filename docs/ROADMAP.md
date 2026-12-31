@@ -62,7 +62,8 @@ to resume setup and manage the same configuration afterward.
   After v0.2, a separate choice of six design styles and six more palettes.
 - **M7 · Website and demo.** The [browser-only demo](../src/demo/README.md) is built,
   with sample data and a reset option. It needs no accounts, server or database.
-  Hosting it on a project website is planned.
+  It is [online on GitHub Pages](https://home-command-center.github.io/Home-Command-Center/).
+  A project website is planned.
 - **M8 · Evidence-based achievement goals.** A first version is built. Separate from recurring chores:
   configurable class-test/term goals, percentages, explicit mark totals, ordered
   letters/levels (including 4/4+) and E/G/S (Exemplary/Good/Satisfactory). Preserve

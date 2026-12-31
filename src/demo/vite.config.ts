@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: "src/demo",
   publicDir: "../../public",
-  base: "/",
+  // Relative, so the site also works below a folder such as GitHub Pages.
+  base: "./",
   build: { outDir: "../../dist-demo", emptyOutDir: true },
 });
